@@ -1,0 +1,41 @@
+package com.dimata.service.masterdata.model.body;
+
+import java.util.Date;
+import java.util.Optional;
+
+import com.dimata.service.masterdata.model.entity.TaxPeriod;
+
+public record TaxPeriodBody(
+    Long id,
+    String taxPeriodTitle,
+    Date startDate,
+    Date endDate,
+    String categoryCode
+) {
+    public TaxPeriodBody withId(long id){
+        return new TaxPeriodBody(
+            id,
+            taxPeriodTitle,
+            startDate,
+            endDate,
+            categoryCode
+        );
+    }
+
+    public TaxPeriod mapToCreate(){
+        var taxPeriod = new TaxPeriod();
+        taxPeriod.taxPeriodTitle = taxPeriodTitle;
+        taxPeriod.startDate = startDate;
+        taxPeriod.endDate = endDate;
+        taxPeriod.categoryCode = categoryCode;
+        return taxPeriod;
+    }
+
+    public TaxPeriod mapToUpdate(TaxPeriod taxPeriod){
+        taxPeriod.taxPeriodTitle = Optional.ofNullable(taxPeriodTitle).orElse(taxPeriod.taxPeriodTitle);
+        taxPeriod.startDate = Optional.ofNullable(startDate).orElse(taxPeriod.startDate);
+        taxPeriod.endDate = Optional.ofNullable(endDate).orElse(taxPeriod.endDate);
+        taxPeriod.categoryCode = Optional.ofNullable(categoryCode).orElse(taxPeriod.categoryCode);
+        return taxPeriod;
+    }
+}

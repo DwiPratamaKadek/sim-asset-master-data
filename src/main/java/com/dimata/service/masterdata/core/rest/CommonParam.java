@@ -10,16 +10,15 @@ import jakarta.ws.rs.DefaultValue;
 public class CommonParam {
     @RestQuery("page")
     @DefaultValue("1")
-    private int page;
+    private int page = 1;
     @RestQuery("limit")
     @DefaultValue("10")
-    private int limit;
+    private int limit = 10;
     @RestQuery("noLmt")
     @DefaultValue("false")
-    private boolean noLmt;
+    private boolean noLmt = false;
     @RestQuery("sortBy")
-    @DefaultValue("")
-    private String sortBy;
+    private String sortBy = "";
     @RestQuery("asc")
     @DefaultValue("true")
     private boolean asc = true;

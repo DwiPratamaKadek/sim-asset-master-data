@@ -1,0 +1,68 @@
+package com.dimata.service.masterdata.controller;
+
+import java.util.List;
+
+import org.jboss.resteasy.reactive.RestPath;
+
+import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.model.body.TaxTypeBody;
+import com.dimata.service.masterdata.model.entity.TaxType;
+import com.dimata.service.masterdata.service.crud.TaxTypeCrud;
+
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.SecurityContext;
+
+@Path("/api")
+public class TaxTypeController {
+    public static final String BASE_URL = "/taxType";
+    public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    private record TaxTypeCont(long taxTypeId){}
+
+    @Inject
+    TaxTypeCrud taxTypeCrud;
+
+    //CREATE
+    @POST
+    @Path(PROTECTED + "/create")
+    @Transactional
+    public TaxTypeCont protectCreate(@Context SecurityContext identity, TaxTypeBody body){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxType = taxTypeCrud.create(body);
+        return new TaxTypeCont(taxType.id);
+    }
+
+    //GET DATA BY ID
+    @GET
+    @Path(PROTECTED + "/getById/{id}")
+    public TaxType protectGetById(@Context SecurityContext identity,@RestPath long id) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxType = taxTypeCrud.getById(id);
+        return taxType;
+    }
+
+    //UPDATE
+    @PUT
+    @Path(PROTECTED + "/{id}/update")
+    @Transactional
+    public TaxTypeCont protectUpdate(@Context SecurityContext identity, TaxTypeBody body, @RestPath long id){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var updateBody = body.withId(id);
+        var taxType = taxTypeCrud.update(updateBody);
+        return new TaxTypeCont(taxType.id);
+    }
+
+    //GET ALL
+    @GET
+    @Path(PROTECTED + "/getAll")
+    public List<TaxType> protectGetAll(@Context SecurityContext identity) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxType = taxTypeCrud.getAll();
+        return taxType;
+    }
+}

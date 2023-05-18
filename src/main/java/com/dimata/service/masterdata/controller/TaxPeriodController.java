@@ -1,0 +1,69 @@
+package com.dimata.service.masterdata.controller;
+
+import java.util.List;
+
+import org.jboss.resteasy.reactive.RestPath;
+
+import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.model.body.TaxPeriodBody;
+import com.dimata.service.masterdata.model.entity.TaxPeriod;
+import com.dimata.service.masterdata.service.crud.TaxPeriodCrud;
+
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.SecurityContext;
+
+@Path("/api")
+public class TaxPeriodController {
+    public static final String BASE_URL = "/taxPeriod";
+    public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    private record TaxPeriodCont(long taxPeriodId){}
+
+    @Inject
+    TaxPeriodCrud taxPeriodCrud;
+
+    //CREATE
+    @POST
+    @Path(PROTECTED + "/create")
+    @Transactional
+    public TaxPeriodCont protectCreate(@Context SecurityContext identity, TaxPeriodBody body){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxPeriod = taxPeriodCrud.create(body);
+        return new TaxPeriodCont(taxPeriod.id);
+    }
+
+    //GET DATA BY ID
+    @GET
+    @Path(PROTECTED + "/getById/{id}")
+    public TaxPeriod protectGetById(@Context SecurityContext identity,@RestPath long id) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxPeriod = taxPeriodCrud.getById(id);
+        return taxPeriod;
+    }
+
+    //UPDATE
+    @PUT
+    @Path(PROTECTED + "/{id}/update")
+    @Transactional
+    public TaxPeriodCont protectUpdate(@Context SecurityContext identity, TaxPeriodBody body, @RestPath long id){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var updateBody = body.withId(id);
+        var taxPeriod = taxPeriodCrud.update(updateBody);
+        return new TaxPeriodCont(taxPeriod.id);
+    }
+
+    //GET ALL
+    @GET
+    @Path(PROTECTED + "/getAll")
+    public List<TaxPeriod> protectGetAll(@Context SecurityContext identity) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var taxPeriod = taxPeriodCrud.getAll();
+        return taxPeriod;
+    }
+    
+}
