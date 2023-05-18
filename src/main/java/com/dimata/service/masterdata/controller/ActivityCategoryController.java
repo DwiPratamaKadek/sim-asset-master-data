@@ -1,5 +1,7 @@
 package com.dimata.service.masterdata.controller;
 
+import java.util.List;
+
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
@@ -28,6 +30,7 @@ public class ActivityCategoryController {
     @Inject
     ActivityCategoryCrud activityCategoryCrud;
 
+    //CREATE
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
@@ -37,6 +40,7 @@ public class ActivityCategoryController {
         return new ActivityCategoryCont(activityCategory.id);
     }
 
+    //GET DATA BY ID
     @GET
     @Path(PROTECTED + "/getById/{id}")
     public ActivityCategory protectGetById(@Context SecurityContext identity,@RestPath long id) {
@@ -45,6 +49,7 @@ public class ActivityCategoryController {
         return activityCategory;
     }
 
+    //UPDATE
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
@@ -55,11 +60,21 @@ public class ActivityCategoryController {
         return new ActivityCategoryCont(activityCategory.id);
     }
 
+    //DELETE
     @DELETE
     @Path(PROTECTED + "/delete/{id}")
     @Transactional
     public Response delete(@RestPath long id){
         ActivityCategory.deleteById(id);
         return Response.ok().build();
+    }
+
+    //GET ALL
+    @GET
+    @Path(PROTECTED + "/getAll")
+    public List<ActivityCategory> protectGetAll(@Context SecurityContext identity) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var activityCategory = activityCategoryCrud.getAll();
+        return activityCategory;
     }
 }

@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.service;
 
+import java.util.List;
 import java.util.Objects;
 
 import com.dimata.service.masterdata.model.body.ActivityCategoryBody;
@@ -10,7 +11,6 @@ import jakarta.validation.Valid;
 
 @ApplicationScoped
 public class ActivityCategoryCrud {
-    //CREATE
     public ActivityCategory create(@Valid ActivityCategoryBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
@@ -22,7 +22,6 @@ public class ActivityCategoryCrud {
         return activityCategory;
     }
 
-    //UPDATE
     public ActivityCategory update(@Valid ActivityCategoryBody body){
         Objects.requireNonNull(body, "updateInput");
         var activityCategory = getById(body.id());
@@ -35,5 +34,10 @@ public class ActivityCategoryCrud {
 
     public ActivityCategory updateInput(ActivityCategory activityCategory, ActivityCategoryBody body){
         return body.mapToUpdate(activityCategory);
+    }
+
+    public List<ActivityCategory> getAll(){
+        var panacheQuery = ActivityCategory.findAll();
+        return panacheQuery.list();
     }
 }
