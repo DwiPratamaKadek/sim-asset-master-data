@@ -7,7 +7,7 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.model.body.ActivityCategoryBody;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
-import com.dimata.service.masterdata.service.ActivityCategoryCrud;
+import com.dimata.service.masterdata.service.crud.ActivityCategoryCrud;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

@@ -1,4 +1,4 @@
-package com.dimata.service.masterdata.service;
+package com.dimata.service.masterdata.service.crud;
 
 import java.util.List;
 import java.util.Objects;
@@ -32,7 +32,7 @@ public class ActivityCategoryCrud {
         return ActivityCategory.findById(id);
     }
 
-    public ActivityCategory updateInput(ActivityCategory activityCategory, ActivityCategoryBody body){
+    private ActivityCategory updateInput(ActivityCategory activityCategory, ActivityCategoryBody body){
         return body.mapToUpdate(activityCategory);
     }
 
