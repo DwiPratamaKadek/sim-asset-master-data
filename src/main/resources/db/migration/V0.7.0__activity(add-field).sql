@@ -1,0 +1,2 @@
+ALTER TABLE `master_activity`
+ADD `STATUS` ENUM('ACTIVE', 'DEACTIVATE', 'DRAFT');

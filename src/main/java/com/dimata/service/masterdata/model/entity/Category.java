@@ -1,10 +1,18 @@
 package com.dimata.service.masterdata.model.entity;
 
+import java.util.Objects;
+
+import lombok.Data;
+
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
+
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "master_category")
+@Data
 public class Category extends PanacheEntityBase{
     @Id
     @GeneratedValue(generator = "dimata_id_gen")
@@ -28,4 +36,12 @@ public class Category extends PanacheEntityBase{
 
     @Column(name = "CATEGORY_TYPE")
     public String categoryType;
+
+    @Enumerated(EnumType.STRING)
+    @NotNull
+    private CommonStatus status;
+
+    public void setStatus(CommonStatus status) {
+        this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);
+    }
 }

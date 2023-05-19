@@ -2,20 +2,23 @@ package com.dimata.service.masterdata.model.body;
 
 import java.util.Optional;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.TaxType;
 
 public record TaxTypeBody(
     Long id,
     String taxTypeTittle,
     Long taxTypeValue,
-    String detail
+    String detail,
+    CommonStatus status
 ) {
     public TaxTypeBody withId(long id){
         return new TaxTypeBody(
             id, 
             taxTypeTittle, 
             taxTypeValue, 
-            detail
+            detail,
+            status
         );
     }
 
@@ -24,6 +27,7 @@ public record TaxTypeBody(
         taxType.taxTypeTittle = taxTypeTittle;
         taxType.taxTypeValue = taxTypeValue;
         taxType.detail = detail;
+        taxType.setStatus(status);
         return taxType;
     }
 
@@ -31,6 +35,7 @@ public record TaxTypeBody(
         taxType.taxTypeTittle = Optional.ofNullable(taxTypeTittle).orElse(taxType.taxTypeTittle);
         taxType.taxTypeValue = Optional.ofNullable(taxTypeValue).orElse(taxType.taxTypeValue);
         taxType.detail = Optional.ofNullable(detail).orElse(taxType.detail);
+        taxType.setStatus(Optional.ofNullable(status()).orElse(taxType.getStatus()));
         return taxType;
     }
     

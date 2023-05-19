@@ -3,6 +3,7 @@ package com.dimata.service.masterdata.model.body;
 import java.util.Date;
 import java.util.Optional;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
 
 public record TaxPeriodBody(
@@ -10,7 +11,8 @@ public record TaxPeriodBody(
     String taxPeriodTitle,
     Date startDate,
     Date endDate,
-    String categoryCode
+    String categoryCode,
+    CommonStatus status
 ) {
     public TaxPeriodBody withId(long id){
         return new TaxPeriodBody(
@@ -18,7 +20,8 @@ public record TaxPeriodBody(
             taxPeriodTitle,
             startDate,
             endDate,
-            categoryCode
+            categoryCode,
+            status
         );
     }
 
@@ -28,6 +31,7 @@ public record TaxPeriodBody(
         taxPeriod.startDate = startDate;
         taxPeriod.endDate = endDate;
         taxPeriod.categoryCode = categoryCode;
+        taxPeriod.setStatus(status);
         return taxPeriod;
     }
 
@@ -36,6 +40,7 @@ public record TaxPeriodBody(
         taxPeriod.startDate = Optional.ofNullable(startDate).orElse(taxPeriod.startDate);
         taxPeriod.endDate = Optional.ofNullable(endDate).orElse(taxPeriod.endDate);
         taxPeriod.categoryCode = Optional.ofNullable(categoryCode).orElse(taxPeriod.categoryCode);
+        taxPeriod.setStatus(Optional.ofNullable(status()).orElse(taxPeriod.getStatus()));
         return taxPeriod;
     }
 }
