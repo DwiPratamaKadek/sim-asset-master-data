@@ -20,7 +20,7 @@ import jakarta.ws.rs.core.SecurityContext;
 
 @Path("/api")
 public class CategoryController {
-    public static final String BASE_URL = "/t";
+    public static final String BASE_URL = "/category";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
     private record CategoryCont(long CategoryId){}
 
@@ -39,7 +39,7 @@ public class CategoryController {
 
     //GET DATA BY ID
     @GET
-    @Path(PROTECTED + "/getById/{id}")
+    @Path(PROTECTED + "/{id}")
     public Category protectGetById(@Context SecurityContext identity,@RestPath long id) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var category = categoryCrud.getById(id);
@@ -59,7 +59,7 @@ public class CategoryController {
 
     //GET ALL
     @GET
-    @Path(PROTECTED + "/getAll")
+    @Path(PROTECTED + "/listAll")
     public List<Category> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var category = categoryCrud.getAll();

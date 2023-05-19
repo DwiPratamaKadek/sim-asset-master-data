@@ -9,7 +9,7 @@ public record CategoryBody(
     Long id,
     String categoryCode,
     String categoryName,
-    String categoryPoint,
+    Integer categoryPoint,
     String categoryDesc,
     Long categoryParent,
     String categoryType,

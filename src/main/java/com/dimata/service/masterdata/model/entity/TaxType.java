@@ -19,7 +19,7 @@ public class TaxType extends PanacheEntityBase{
     public Long id;
 
     @Column(name = "TAX_TYPE_TITLE")
-    public String taxTypeTittle;
+    public String taxTypeTitle;
 
     @Column(name = "TAX_TYPE_VALUE")
     public Long taxTypeValue;

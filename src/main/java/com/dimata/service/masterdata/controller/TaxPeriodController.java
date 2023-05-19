@@ -39,7 +39,7 @@ public class TaxPeriodController {
 
     //GET DATA BY ID
     @GET
-    @Path(PROTECTED + "/getById/{id}")
+    @Path(PROTECTED + "/{id}")
     public TaxPeriod protectGetById(@Context SecurityContext identity,@RestPath long id) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxPeriod = taxPeriodCrud.getById(id);
@@ -59,7 +59,7 @@ public class TaxPeriodController {
 
     //GET ALL
     @GET
-    @Path(PROTECTED + "/getAll")
+    @Path(PROTECTED + "/listAll")
     public List<TaxPeriod> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxPeriod = taxPeriodCrud.getAll();

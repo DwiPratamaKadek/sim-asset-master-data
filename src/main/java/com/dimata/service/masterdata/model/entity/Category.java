@@ -26,7 +26,7 @@ public class Category extends PanacheEntityBase{
     public String categoryName;
 
     @Column(name = "CATEGORY_POINT")
-    public String categoryPoint;
+    public Integer categoryPoint;
 
     @Column(name = "CATEGORY_DESC")
     public String categoryDesc;

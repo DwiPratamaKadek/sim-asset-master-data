@@ -42,7 +42,7 @@ public class ActivityCategoryController {
 
     //GET DATA BY ID
     @GET
-    @Path(PROTECTED + "/getById/{id}")
+    @Path(PROTECTED + "/{id}")
     public ActivityCategory protectGetById(@Context SecurityContext identity,@RestPath long id) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activityCategory = activityCategoryCrud.getById(id);
@@ -60,18 +60,18 @@ public class ActivityCategoryController {
         return new ActivityCategoryCont(activityCategory.id);
     }
 
-    //DELETE
-    @DELETE
-    @Path(PROTECTED + "/delete/{id}")
-    @Transactional
-    public Response delete(@RestPath long id){
-        ActivityCategory.deleteById(id);
-        return Response.ok().build();
-    }
+    // //DELETE
+    // @DELETE
+    // @Path(PROTECTED + "/delete/{id}")
+    // @Transactional
+    // public Response delete(@RestPath long id){
+    //     ActivityCategory.deleteById(id);
+    //     return Response.ok().build();
+    // }
 
     //GET ALL
     @GET
-    @Path(PROTECTED + "/getAll")
+    @Path(PROTECTED + "/listAll")
     public List<ActivityCategory> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activityCategory = activityCategoryCrud.getAll();
