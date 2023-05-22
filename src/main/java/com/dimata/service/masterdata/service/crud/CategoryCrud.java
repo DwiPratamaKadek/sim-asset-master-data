@@ -55,8 +55,39 @@ public class CategoryCrud implements PanacheRepository<Category>{
         return panacheQuery.list();
     }
 
-    public List<CategoryDto> findAllUsingParameter() {
-		var find = findAll();
+    public List<CategoryDto> findAllUsingParameter(CategoryParam parameter, boolean activeOnly) {
+		Objects.requireNonNull(parameter);
+
+		var queryBuilder = new StringBuilder();
+		var sqlArgs = new HashMap<String, Object>();
+
+		if (parameter.isOneFilled()) {
+
+			var whereList = new ArrayList<String>();
+
+			if (StringUtils.isNotBlank(parameter.getCategoryName())) {
+				whereList.add("categoryName like :categoryName");
+				sqlArgs.put("categoryName", "%" + parameter.getCategoryName() + "%");
+			}
+
+			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
+			queryBuilder.append(" where ").append(whereQuery);
+		}
+        
+        if(activeOnly) {
+			queryBuilder.append(" and status = :status");
+			sqlArgs.put("status", CommonStatus.ACTIVE);
+		}
+
+        String query = sqlArgs.entrySet().stream()
+            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
+            .collect( Collectors.joining(" and ") );
+
+		var find = find(query, sqlArgs);
+
+		if(parameter.getPage() != null) {
+			find.page(parameter.getPage());
+		}
 
 		return find.project(CategoryDto.class).list();
 	}

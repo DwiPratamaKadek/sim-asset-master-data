@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class CategoryParam extends CommonParam {
+public class CategoryParam extends CommonParam{
     
     @RestQuery
     private String categoryCode;
@@ -21,15 +21,12 @@ public class CategoryParam extends CommonParam {
     @RestQuery
     private String categoryDesc;
     @RestQuery
-    private String categoryParent;
+    private Long categoryParent;
     @RestQuery
     private String categoryType;
 	
 	public boolean isOneFilled() {
 		return StringUtils.isNotBlank(categoryCode)
-                || StringUtils.isNotBlank(categoryName)
-                || StringUtils.isNotBlank(categoryParent)
-                || StringUtils.isNotBlank(categoryType);
+				|| StringUtils.isNotBlank(categoryName);
  	}
-    
 }

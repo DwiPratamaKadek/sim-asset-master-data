@@ -9,7 +9,7 @@ public record CategoryDto(
     String categoryName,
     Integer categoryPoint,
     String categoryDesc,
-    String categoryParent,
+    Long categoryParent,
     String categoryType
 ) {
 }

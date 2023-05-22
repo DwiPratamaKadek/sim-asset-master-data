@@ -72,10 +72,10 @@ public class CategoryController {
     //GET BY PARAM
     @GET
     @Path(PROTECTED + "/list")
-    public List<CategoryDto> protectGetLocationList() {
+    public List<CategoryDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam CategoryParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return categoryCrud.findAllUsingParameter();
+    	return categoryCrud.findAllUsingParameter(param, true);
     	//return activityCrud.getActivity(param);
     }
 }
