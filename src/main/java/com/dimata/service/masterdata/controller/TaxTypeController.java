@@ -7,7 +7,8 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.TaxTypeDto;
 import com.dimata.service.masterdata.dto.request.TaxTypeParam;
-import com.dimata.service.masterdata.model.body.TaxTypeBody;
+import com.dimata.service.masterdata.model.body.TaxTypeCreateBody;
+import com.dimata.service.masterdata.model.body.TaxTypeUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxType;
 import com.dimata.service.masterdata.service.crud.TaxTypeCrud;
 
@@ -34,7 +35,7 @@ public class TaxTypeController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public TaxTypeCont protectCreate(@Context SecurityContext identity, TaxTypeBody body){
+    public TaxTypeCont protectCreate(@Context SecurityContext identity, TaxTypeCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxType = taxTypeCrud.create(body);
         return new TaxTypeCont(taxType.id);
@@ -53,7 +54,7 @@ public class TaxTypeController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public TaxTypeCont protectUpdate(@Context SecurityContext identity, TaxTypeBody body, @RestPath long id){
+    public TaxTypeCont protectUpdate(@Context SecurityContext identity, TaxTypeUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
         var taxType = taxTypeCrud.update(updateBody);

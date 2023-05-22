@@ -19,6 +19,7 @@ public class ActivityCategory{
     public Long id;
 
     @Column(name = "ACTIVITY_CATEGORY_NAME")
+    @NotNull
     public String activityCategoryName;
 
     @Enumerated(EnumType.STRING)

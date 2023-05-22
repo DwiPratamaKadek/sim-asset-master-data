@@ -7,7 +7,8 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.ActivityCategoryDto;
 import com.dimata.service.masterdata.dto.request.ActivityCategoryParam;
-import com.dimata.service.masterdata.model.body.ActivityCategoryBody;
+import com.dimata.service.masterdata.model.body.ActivityCategoryCreateBody;
+import com.dimata.service.masterdata.model.body.ActivityCategoryUpdateBody;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
 import com.dimata.service.masterdata.service.crud.ActivityCategoryCrud;
 
@@ -35,7 +36,7 @@ public class ActivityCategoryController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public ActivityCategoryCont protectCreate(@Context SecurityContext identity, ActivityCategoryBody body){
+    public ActivityCategoryCont protectCreate(@Context SecurityContext identity, ActivityCategoryCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activityCategory = activityCategoryCrud.create(body);
         return new ActivityCategoryCont(activityCategory.id);
@@ -54,7 +55,7 @@ public class ActivityCategoryController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public ActivityCategoryCont protectUpdate(@Context SecurityContext identity, ActivityCategoryBody body, @RestPath long id){
+    public ActivityCategoryCont protectUpdate(@Context SecurityContext identity, ActivityCategoryUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
         var activityCategory = activityCategoryCrud.update(updateBody);

@@ -11,7 +11,8 @@ import org.apache.commons.lang3.StringUtils;
 import com.dimata.service.masterdata.dto.ActivityDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.ActivityParam;
-import com.dimata.service.masterdata.model.body.ActivityBody;
+import com.dimata.service.masterdata.model.body.ActivityCreateBody;
+import com.dimata.service.masterdata.model.body.ActivityUpdateBody;
 import com.dimata.service.masterdata.model.entity.Activity;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -29,18 +30,18 @@ public class ActivityCrud implements PanacheRepository<Activity>{
 			"select *"
 			+ " from Activity";
 
-    public Activity create(@Valid ActivityBody body){
+    public Activity create(@Valid ActivityCreateBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
     }
 
-    private Activity createInput(ActivityBody body){
+    private Activity createInput(ActivityCreateBody body){
         var activity = body.mapToCreate();
         activityCrud.persist(activity);
         return activity;
     }
 
-    public Activity update(@Valid ActivityBody body){
+    public Activity update(@Valid ActivityUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
         var activity = getById(body.id());
         return updateInput(activity, body);
@@ -50,7 +51,7 @@ public class ActivityCrud implements PanacheRepository<Activity>{
         return activityCrud.findById(id);
     }
 
-    private Activity updateInput(Activity activity, ActivityBody body){
+    private Activity updateInput(Activity activity, ActivityUpdateBody body){
         return body.mapToUpdate(activity);
     }
 

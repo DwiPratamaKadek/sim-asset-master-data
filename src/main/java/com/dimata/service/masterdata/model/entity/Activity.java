@@ -4,7 +4,13 @@ import java.util.Objects;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,15 +27,18 @@ public class Activity{
     public Long id;
 
     @Column(name = "ACTIVITY_NAME")
+    @NotNull
     public String activityName;
 
     @Column(name = "ACTIVITY_DESC")
     public String activityDesc;
 
     @Column(name = "ACTIVITY_CATEGORY_NAME")
+    @NotNull
     public String activityCategoryName;
 
     @Column(name = "ACTIVITY_CATEGORY_ID")
+    @NotNull
     public Long activityCategoryId;
 
     @Enumerated(EnumType.STRING)

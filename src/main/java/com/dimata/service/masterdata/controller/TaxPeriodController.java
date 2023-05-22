@@ -7,7 +7,8 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.TaxPeriodDto;
 import com.dimata.service.masterdata.dto.request.TaxPeriodParam;
-import com.dimata.service.masterdata.model.body.TaxPeriodBody;
+import com.dimata.service.masterdata.model.body.TaxPeriodCreateBody;
+import com.dimata.service.masterdata.model.body.TaxPeriodUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
 import com.dimata.service.masterdata.service.crud.TaxPeriodCrud;
 
@@ -34,7 +35,7 @@ public class TaxPeriodController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public TaxPeriodCont protectCreate(@Context SecurityContext identity, TaxPeriodBody body){
+    public TaxPeriodCont protectCreate(@Context SecurityContext identity, TaxPeriodCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxPeriod = taxPeriodCrud.create(body);
         return new TaxPeriodCont(taxPeriod.id);
@@ -53,7 +54,7 @@ public class TaxPeriodController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public TaxPeriodCont protectUpdate(@Context SecurityContext identity, TaxPeriodBody body, @RestPath long id){
+    public TaxPeriodCont protectUpdate(@Context SecurityContext identity, TaxPeriodUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
         var taxPeriod = taxPeriodCrud.update(updateBody);

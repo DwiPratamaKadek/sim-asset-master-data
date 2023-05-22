@@ -7,7 +7,8 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.ActivityDto;
 import com.dimata.service.masterdata.dto.request.ActivityParam;
-import com.dimata.service.masterdata.model.body.ActivityBody;
+import com.dimata.service.masterdata.model.body.ActivityCreateBody;
+import com.dimata.service.masterdata.model.body.ActivityUpdateBody;
 import com.dimata.service.masterdata.model.entity.Activity;
 import com.dimata.service.masterdata.service.crud.ActivityCrud;
 
@@ -37,7 +38,7 @@ public class ActivityController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public ActivityCont protectCreate(@Context SecurityContext identity, ActivityBody body){
+    public ActivityCont protectCreate(@Context SecurityContext identity, ActivityCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activity = activityCrud.create(body);
         return new ActivityCont(activity.id);
@@ -56,7 +57,7 @@ public class ActivityController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public ActivityCont protectUpdate(@Context SecurityContext identity, ActivityBody body, @RestPath long id){
+    public ActivityCont protectUpdate(@Context SecurityContext identity, ActivityUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
         var activity = activityCrud.update(updateBody);

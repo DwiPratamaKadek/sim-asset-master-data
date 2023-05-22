@@ -5,18 +5,24 @@ import java.util.Optional;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.Category;
 
-public record CategoryBody(
+import jakarta.validation.constraints.NotNull;
+
+public record CategoryCreateBody(
     Long id,
+    @NotNull(message = "Category Code Is Required")
     String categoryCode,
+    @NotNull(message = "Category Name Is Required")
     String categoryName,
+    @NotNull(message = "Category Point Is Required")
     Integer categoryPoint,
     String categoryDesc,
     Long categoryParent,
+    @NotNull(message = "Category Type Is Required")
     String categoryType,
     CommonStatus status
 ) {
-    public CategoryBody withId(long id){
-        return new CategoryBody(
+    public CategoryCreateBody withId(long id){
+        return new CategoryCreateBody(
             id,
             categoryCode,
             categoryName,
@@ -37,17 +43,6 @@ public record CategoryBody(
         category.categoryParent = categoryParent;
         category.categoryType = categoryType;
         category.setStatus(status);
-        return category;
-    }
-
-    public Category mapToUpdate(Category category){
-        category.categoryCode = Optional.ofNullable(categoryCode).orElse(category.categoryCode);
-        category.categoryName = Optional.ofNullable(categoryName).orElse(category.categoryName);
-        category.categoryPoint = Optional.ofNullable(categoryPoint).orElse(category.categoryPoint);
-        category.categoryDesc = Optional.ofNullable(categoryDesc).orElse(category.categoryDesc);
-        category.categoryParent = Optional.ofNullable(categoryParent).orElse(category.categoryParent);
-        category.categoryType = Optional.ofNullable(categoryType).orElse(category.categoryType);
-        category.setStatus(Optional.ofNullable(status()).orElse(category.getStatus()));
         return category;
     }
     

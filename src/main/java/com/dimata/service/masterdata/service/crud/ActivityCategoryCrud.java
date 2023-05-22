@@ -11,7 +11,8 @@ import org.apache.commons.lang3.StringUtils;
 import com.dimata.service.masterdata.dto.ActivityCategoryDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.ActivityCategoryParam;
-import com.dimata.service.masterdata.model.body.ActivityCategoryBody;
+import com.dimata.service.masterdata.model.body.ActivityCategoryCreateBody;
+import com.dimata.service.masterdata.model.body.ActivityCategoryUpdateBody;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -25,18 +26,18 @@ public class ActivityCategoryCrud implements PanacheRepository<ActivityCategory>
 	@Inject
 	ActivityCategoryCrud activityCategoryCrud;
 
-    public ActivityCategory create(@Valid ActivityCategoryBody body){
+    public ActivityCategory create(@Valid ActivityCategoryCreateBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
     }
 
-    private ActivityCategory createInput(ActivityCategoryBody input){
+    private ActivityCategory createInput(ActivityCategoryCreateBody input){
         var activityCategory = input.mapToCreate();
         activityCategoryCrud.persist(activityCategory);
         return activityCategory;
     }
 
-    public ActivityCategory update(@Valid ActivityCategoryBody body){
+    public ActivityCategory update(@Valid ActivityCategoryUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
         var activityCategory = getById(body.id());
         return updateInput(activityCategory, body);
@@ -46,7 +47,7 @@ public class ActivityCategoryCrud implements PanacheRepository<ActivityCategory>
         return activityCategoryCrud.findById(id);
     }
 
-    private ActivityCategory updateInput(ActivityCategory activityCategory, ActivityCategoryBody body){
+    private ActivityCategory updateInput(ActivityCategory activityCategory, ActivityCategoryUpdateBody body){
         return body.mapToUpdate(activityCategory);
     }
 

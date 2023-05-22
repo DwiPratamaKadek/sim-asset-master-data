@@ -5,24 +5,19 @@ import java.util.Optional;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
 
-public record ActivityCategoryBody(
+import jakarta.validation.constraints.NotNull;
+
+public record ActivityCategoryUpdateBody(
     Long id,
     String activityCategoryName,
     CommonStatus status
 ) {
-    public ActivityCategoryBody withId(long id){
-        return new ActivityCategoryBody(
+    public ActivityCategoryUpdateBody withId(long id){
+        return new ActivityCategoryUpdateBody(
             id,
             activityCategoryName,
             status
         );
-    }
-
-    public ActivityCategory mapToCreate(){
-        var activityCategory = new ActivityCategory();
-        activityCategory.activityCategoryName = activityCategoryName;
-        activityCategory.setStatus(status);
-        return activityCategory;
     }
 
     public ActivityCategory mapToUpdate(ActivityCategory activityCategory){

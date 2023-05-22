@@ -7,7 +7,8 @@ import org.jboss.resteasy.reactive.RestPath;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.CategoryDto;
 import com.dimata.service.masterdata.dto.request.CategoryParam;
-import com.dimata.service.masterdata.model.body.CategoryBody;
+import com.dimata.service.masterdata.model.body.CategoryCreateBody;
+import com.dimata.service.masterdata.model.body.CategoryUpdateBody;
 import com.dimata.service.masterdata.model.entity.Category;
 import com.dimata.service.masterdata.service.crud.CategoryCrud;
 
@@ -34,7 +35,7 @@ public class CategoryController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public CategoryCont protectCreate(@Context SecurityContext identity, CategoryBody body){
+    public CategoryCont protectCreate(@Context SecurityContext identity, CategoryCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var category = categoryCrud.create(body);
         return new CategoryCont(category.id);
@@ -53,7 +54,7 @@ public class CategoryController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public CategoryCont protectUpdate(@Context SecurityContext identity, CategoryBody body, @RestPath long id){
+    public CategoryCont protectUpdate(@Context SecurityContext identity, CategoryUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
         var category = categoryCrud.update(updateBody);

@@ -5,7 +5,8 @@ import java.util.Optional;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.Activity;
 
-public record ActivityBody(
+
+public record ActivityUpdateBody(
     Long id,
     String activityName,
     String activityDesc,
@@ -13,8 +14,8 @@ public record ActivityBody(
     Long activityCategoryId,
     CommonStatus status
 ) {
-    public ActivityBody withId(long id){
-        return new ActivityBody(
+    public ActivityUpdateBody withId(long id){
+        return new ActivityUpdateBody(
             id,
             activityName,
             activityDesc,
@@ -22,16 +23,6 @@ public record ActivityBody(
             activityCategoryId,
             status
         );
-    }
-
-    public Activity mapToCreate(){
-        var activity = new Activity();
-        activity.activityName = activityName;
-        activity.activityDesc = activityDesc;
-        activity.activityCategoryName = activityCategoryName;
-        activity.activityCategoryId = activityCategoryId;
-        activity.setStatus(status);
-        return activity;
     }
 
     public Activity mapToUpdate(Activity activity){

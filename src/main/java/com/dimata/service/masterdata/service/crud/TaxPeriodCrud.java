@@ -11,7 +11,8 @@ import org.apache.commons.lang3.StringUtils;
 import com.dimata.service.masterdata.dto.TaxPeriodDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.TaxPeriodParam;
-import com.dimata.service.masterdata.model.body.TaxPeriodBody;
+import com.dimata.service.masterdata.model.body.TaxPeriodCreateBody;
+import com.dimata.service.masterdata.model.body.TaxPeriodUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -25,18 +26,18 @@ public class TaxPeriodCrud implements PanacheRepository<TaxPeriod>{
     @Inject
     TaxPeriodCrud taxPeriodCrud;
 
-    public TaxPeriod create(@Valid TaxPeriodBody body){
+    public TaxPeriod create(@Valid TaxPeriodCreateBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
     }
 
-    private TaxPeriod createInput(TaxPeriodBody input){
+    private TaxPeriod createInput(TaxPeriodCreateBody input){
         var taxPeriod = input.mapToCreate();
         taxPeriodCrud.persist(taxPeriod);
         return taxPeriod;
     }
 
-    public TaxPeriod update(@Valid TaxPeriodBody body){
+    public TaxPeriod update(@Valid TaxPeriodUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
         var taxPeriod = getById(body.id());
         return updateInput(taxPeriod, body);
@@ -46,7 +47,7 @@ public class TaxPeriodCrud implements PanacheRepository<TaxPeriod>{
         return taxPeriodCrud.findById(id);
     }
 
-    public TaxPeriod updateInput(TaxPeriod taxPeriod, TaxPeriodBody body){
+    public TaxPeriod updateInput(TaxPeriod taxPeriod, TaxPeriodUpdateBody body){
         return body.mapToUpdate(taxPeriod);
     }
 

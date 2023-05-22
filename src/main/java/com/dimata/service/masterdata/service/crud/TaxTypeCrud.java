@@ -11,7 +11,8 @@ import org.apache.commons.lang3.StringUtils;
 import com.dimata.service.masterdata.dto.TaxTypeDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.TaxTypeParam;
-import com.dimata.service.masterdata.model.body.TaxTypeBody;
+import com.dimata.service.masterdata.model.body.TaxTypeCreateBody;
+import com.dimata.service.masterdata.model.body.TaxTypeUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxType;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
@@ -26,18 +27,18 @@ public class TaxTypeCrud implements PanacheRepository<TaxType>{
     @Inject
     TaxTypeCrud taxTypeCrud;
 
-    public TaxType create(@Valid TaxTypeBody body){
+    public TaxType create(@Valid TaxTypeCreateBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
     }
 
-    private TaxType createInput(TaxTypeBody input){
+    private TaxType createInput(TaxTypeCreateBody input){
         var taxType = input.mapToCreate();
         taxTypeCrud.persist(taxType);
         return taxType;
     }
 
-    public TaxType update(@Valid TaxTypeBody body){
+    public TaxType update(@Valid TaxTypeUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
         var taxType = getById(body.id());
         return updateInput(taxType, body);
@@ -47,7 +48,7 @@ public class TaxTypeCrud implements PanacheRepository<TaxType>{
         return taxTypeCrud.findById(id);
     }
 
-    public TaxType updateInput(TaxType taxType, TaxTypeBody body){
+    public TaxType updateInput(TaxType taxType, TaxTypeUpdateBody body){
         return body.mapToUpdate(taxType);
     }
 
