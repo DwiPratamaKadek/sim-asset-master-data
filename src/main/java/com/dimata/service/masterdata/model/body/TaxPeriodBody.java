@@ -1,6 +1,6 @@
 package com.dimata.service.masterdata.model.body;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
@@ -9,8 +9,8 @@ import com.dimata.service.masterdata.model.entity.TaxPeriod;
 public record TaxPeriodBody(
     Long id,
     String taxPeriodTitle,
-    Date startDate,
-    Date endDate,
+    LocalDate startDate,
+    LocalDate endDate,
     String categoryCode,
     CommonStatus status
 ) {

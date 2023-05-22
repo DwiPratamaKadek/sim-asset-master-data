@@ -1,6 +1,6 @@
 package com.dimata.service.masterdata.dto;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
@@ -8,8 +8,8 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 public record TaxPeriodDto(
     Long id,
     String taxPeriodTitle,
-    Date startDate,
-    Date endDate,
+    LocalDate startDate,
+    LocalDate endDate,
     String categoryCode
 ) {
     

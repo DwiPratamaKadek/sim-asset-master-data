@@ -1,6 +1,6 @@
 package com.dimata.service.masterdata.dto.request;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jboss.resteasy.reactive.RestQuery;
@@ -17,9 +17,9 @@ public class TaxPeriodParam extends CommonParam {
     @RestQuery
     private String taxPeriodTitle;
     @RestQuery
-    private Date startDate;
+    private LocalDate startDate;
     @RestQuery
-    private Date endDate;
+    private LocalDate endDate;
     @RestQuery
     private String categoryCode;
 	
