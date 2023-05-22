@@ -7,7 +7,8 @@ public record ActivityDto(
     Long id,
     String activityName,
     String activityDesc,
-    String activityCategoryName
+    String activityCategoryName,
+    Long activityCategoryId
 ) {
     
 }

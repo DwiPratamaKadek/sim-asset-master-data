@@ -5,7 +5,6 @@ import java.util.Objects;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -13,7 +12,7 @@ import lombok.Data;
 @Entity
 @Table(name = "master_tax_period")
 @Data
-public class TaxPeriod extends PanacheEntityBase{
+public class TaxPeriod{
     @Id
     @GeneratedValue(generator = "dimata_id_gen")
     @Column(name = "TAX_PERIOD_ID")

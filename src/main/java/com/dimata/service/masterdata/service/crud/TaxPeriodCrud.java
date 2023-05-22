@@ -1,16 +1,30 @@
 package com.dimata.service.masterdata.service.crud;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
+
+import com.dimata.service.masterdata.dto.TaxPeriodDto;
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.dto.request.TaxPeriodParam;
 import com.dimata.service.masterdata.model.body.TaxPeriodBody;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
 
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
-public class TaxPeriodCrud {
+public class TaxPeriodCrud implements PanacheRepository<TaxPeriod>{
+    
+    @Inject
+    TaxPeriodCrud taxPeriodCrud;
+
     public TaxPeriod create(@Valid TaxPeriodBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
@@ -18,7 +32,7 @@ public class TaxPeriodCrud {
 
     private TaxPeriod createInput(TaxPeriodBody input){
         var taxPeriod = input.mapToCreate();
-        taxPeriod.persist();
+        taxPeriodCrud.persist(taxPeriod);
         return taxPeriod;
     }
 
@@ -29,7 +43,7 @@ public class TaxPeriodCrud {
     }
 
     public TaxPeriod getById(long id){
-        return TaxPeriod.findById(id);
+        return taxPeriodCrud.findById(id);
     }
 
     public TaxPeriod updateInput(TaxPeriod taxPeriod, TaxPeriodBody body){
@@ -37,7 +51,54 @@ public class TaxPeriodCrud {
     }
 
     public List<TaxPeriod> getAll(){
-        var panacheQuery = TaxPeriod.findAll();
+        var panacheQuery = taxPeriodCrud.findAll();
         return panacheQuery.list();
     }
+    
+    public List<TaxPeriodDto> findAllUsingParameter(TaxPeriodParam parameter, boolean activeOnly) {
+		Objects.requireNonNull(parameter);
+
+		var queryBuilder = new StringBuilder();
+		var sqlArgs = new HashMap<String, Object>();
+
+		if (parameter.isOneFilled()) {
+
+			var whereList = new ArrayList<String>();
+
+			if (StringUtils.isNotBlank(parameter.getTaxPeriodTitle())) {
+				whereList.add("taxPeriodTitle = :taxPeriodTitle");
+				sqlArgs.put("taxPeriodTitle", parameter.getTaxPeriodTitle());
+			}
+
+            if (parameter.getStartDate() != null) {
+				whereList.add("startDate = :startDate");
+				sqlArgs.put("startDate", parameter.getStartDate());
+			}
+
+            if (parameter.getEndDate() != null) {
+				whereList.add("endDate = :endDate");
+				sqlArgs.put("endDate", parameter.getEndDate());
+			}
+
+			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
+			queryBuilder.append(" where ").append(whereQuery);
+		}
+        
+        if(activeOnly) {
+			queryBuilder.append(" and status = :status");
+			sqlArgs.put("status", CommonStatus.ACTIVE);
+		}
+
+        String query = sqlArgs.entrySet().stream()
+            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
+            .collect( Collectors.joining(" and ") );
+
+		var find = find(query, sqlArgs);
+
+		if(parameter.getPage() != null) {
+			find.page(parameter.getPage());
+		}
+
+		return find.project(TaxPeriodDto.class).list();
+	}
 }

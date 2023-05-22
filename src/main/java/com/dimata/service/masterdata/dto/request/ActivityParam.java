@@ -15,13 +15,14 @@ public class ActivityParam extends CommonParam{
     @RestQuery
     private String activityName;
     @RestQuery
+    private String activityCategoryName;
+    @RestQuery
     private String activityDesc;
     @RestQuery
-    private String activityCategoryName;
+    private Long activityCategoryId;
 	
 	public boolean isOneFilled() {
 		return StringUtils.isNotBlank(activityName)
-				|| StringUtils.isNotBlank(activityDesc)
 				|| StringUtils.isNotBlank(activityCategoryName);
  	}
 }

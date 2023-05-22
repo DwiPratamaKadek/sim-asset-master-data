@@ -5,12 +5,15 @@ import java.util.List;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.dto.TaxPeriodDto;
+import com.dimata.service.masterdata.dto.request.TaxPeriodParam;
 import com.dimata.service.masterdata.model.body.TaxPeriodBody;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
 import com.dimata.service.masterdata.service.crud.TaxPeriodCrud;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.BeanParam;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
@@ -64,6 +67,16 @@ public class TaxPeriodController {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxPeriod = taxPeriodCrud.getAll();
         return taxPeriod;
+    }
+
+    //GET BY PARAM
+    @GET
+    @Path(PROTECTED + "/list")
+    public List<TaxPeriodDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam TaxPeriodParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return taxPeriodCrud.findAllUsingParameter(param, true);
+    	//return activityCrud.getActivity(param);
     }
     
 }

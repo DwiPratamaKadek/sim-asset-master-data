@@ -5,19 +5,22 @@ import java.util.List;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.dto.ActivityDto;
+import com.dimata.service.masterdata.dto.request.ActivityParam;
 import com.dimata.service.masterdata.model.body.ActivityBody;
 import com.dimata.service.masterdata.model.entity.Activity;
 import com.dimata.service.masterdata.service.crud.ActivityCrud;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.BeanParam;
+//import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.Response;
+//import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
 
 @Path("api")
@@ -76,5 +79,15 @@ public class ActivityController {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activity = activityCrud.getAll();
         return activity;
+    }
+
+    //GET BY PARAM
+    @GET
+    @Path(PROTECTED + "/list")
+    public List<ActivityDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam ActivityParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return activityCrud.findAllUsingParameter(param, true);
+    	//return activityCrud.getActivity(param);
     }
 }

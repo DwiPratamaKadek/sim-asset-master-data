@@ -6,14 +6,13 @@ import lombok.Data;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "master_category")
 @Data
-public class Category extends PanacheEntityBase{
+public class Category{
     @Id
     @GeneratedValue(generator = "dimata_id_gen")
     @Column(name = "CATEGORY_ID")

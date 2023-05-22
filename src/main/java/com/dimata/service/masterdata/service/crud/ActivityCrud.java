@@ -1,16 +1,34 @@
 package com.dimata.service.masterdata.service.crud;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
+
+import com.dimata.service.masterdata.dto.ActivityDto;
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.dto.request.ActivityParam;
 import com.dimata.service.masterdata.model.body.ActivityBody;
 import com.dimata.service.masterdata.model.entity.Activity;
 
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
-public class ActivityCrud {
+public class ActivityCrud implements PanacheRepository<Activity>{
+
+	@Inject
+	ActivityCrud activityCrud;
+
+    private static final String ACTIVITY_DTO_SELECT_QUERY = 
+			"select *"
+			+ " from Activity";
+
     public Activity create(@Valid ActivityBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
@@ -18,7 +36,7 @@ public class ActivityCrud {
 
     private Activity createInput(ActivityBody body){
         var activity = body.mapToCreate();
-        activity.persist();
+        activityCrud.persist(activity);
         return activity;
     }
 
@@ -29,7 +47,7 @@ public class ActivityCrud {
     }
 
     public Activity getById(long id){
-        return Activity.findById(id);
+        return activityCrud.findById(id);
     }
 
     private Activity updateInput(Activity activity, ActivityBody body){
@@ -37,7 +55,52 @@ public class ActivityCrud {
     }
 
     public List<Activity> getAll(){
-        var panacheQuery = Activity.findAll();
+        var panacheQuery = activityCrud.findAll();
         return panacheQuery.list();
     }
+
+    public List<ActivityDto> findAllUsingParameter(ActivityParam parameter, boolean activeOnly) {
+		Objects.requireNonNull(parameter);
+
+		var queryBuilder = new StringBuilder();
+		var sqlArgs = new HashMap<String, Object>();
+		
+		queryBuilder.append(ACTIVITY_DTO_SELECT_QUERY);
+
+		if (parameter.isOneFilled()) {
+
+			var whereList = new ArrayList<String>();
+
+			if (StringUtils.isNotBlank(parameter.getActivityName())) {
+				whereList.add("activityName like :activityName");
+				sqlArgs.put("activityName", parameter.getActivityName());
+			}
+
+			if (StringUtils.isNotBlank(parameter.getActivityCategoryName())) {
+				whereList.add("activityCategoryName like :activityCategoryName");
+				sqlArgs.put("activityCategoryName", "%" + parameter.getActivityCategoryName() + "%");
+			}
+
+			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
+			queryBuilder.append(" where ").append(whereQuery);
+		}
+        
+        if(activeOnly) {
+			queryBuilder.append(" and status = :status");
+			sqlArgs.put("status", CommonStatus.ACTIVE);
+		}
+
+        String query = sqlArgs.entrySet().stream()
+            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
+            .collect( Collectors.joining(" and ") );
+
+		var find = find(query, sqlArgs);
+
+		if(parameter.getPage() != null) {
+			find.page(parameter.getPage());
+		}
+
+		return find.project(ActivityDto.class).list();
+	}
+    
 }

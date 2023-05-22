@@ -5,12 +5,15 @@ import java.util.List;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.dto.CategoryDto;
+import com.dimata.service.masterdata.dto.request.CategoryParam;
 import com.dimata.service.masterdata.model.body.CategoryBody;
 import com.dimata.service.masterdata.model.entity.Category;
 import com.dimata.service.masterdata.service.crud.CategoryCrud;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.BeanParam;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
@@ -64,5 +67,15 @@ public class CategoryController {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var category = categoryCrud.getAll();
         return category;
+    }
+
+    //GET BY PARAM
+    @GET
+    @Path(PROTECTED + "/list")
+    public List<CategoryDto> protectGetLocationList() {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return categoryCrud.findAllUsingParameter();
+    	//return activityCrud.getActivity(param);
     }
 }

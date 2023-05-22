@@ -1,17 +1,31 @@
 package com.dimata.service.masterdata.service.crud;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
+
+import com.dimata.service.masterdata.dto.TaxTypeDto;
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.dto.request.TaxTypeParam;
 import com.dimata.service.masterdata.model.body.TaxTypeBody;
 import com.dimata.service.masterdata.model.entity.TaxType;
 
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
 
-public class TaxTypeCrud {
+public class TaxTypeCrud implements PanacheRepository<TaxType>{
+    
+    @Inject
+    TaxTypeCrud taxTypeCrud;
+
     public TaxType create(@Valid TaxTypeBody body){
         Objects.requireNonNull(body, "createInput");
         return createInput(body);
@@ -19,7 +33,7 @@ public class TaxTypeCrud {
 
     private TaxType createInput(TaxTypeBody input){
         var taxType = input.mapToCreate();
-        taxType.persist();
+        taxTypeCrud.persist(taxType);
         return taxType;
     }
 
@@ -30,7 +44,7 @@ public class TaxTypeCrud {
     }
 
     public TaxType getById(long id){
-        return TaxType.findById(id);
+        return taxTypeCrud.findById(id);
     }
 
     public TaxType updateInput(TaxType taxType, TaxTypeBody body){
@@ -38,8 +52,50 @@ public class TaxTypeCrud {
     }
 
     public List<TaxType> getAll(){
-        var panacheQuery = TaxType.findAll();
+        var panacheQuery = taxTypeCrud.findAll();
         return panacheQuery.list();
     }
+    
+    public List<TaxTypeDto> findAllUsingParameter(TaxTypeParam parameter, boolean activeOnly) {
+		Objects.requireNonNull(parameter);
+
+		var queryBuilder = new StringBuilder();
+		var sqlArgs = new HashMap<String, Object>();
+
+		if (parameter.isOneFilled()) {
+
+			var whereList = new ArrayList<String>();
+
+			if (StringUtils.isNotBlank(parameter.getTaxTypeTitle())) {
+				whereList.add("taxTypeTitle = :taxTypeTitle");
+				sqlArgs.put("taxTypeTitle", parameter.getTaxTypeTitle());
+			}
+
+            if (parameter.getTaxTypeValue() != null) {
+				whereList.add("taxTypeValue = :taxTypeValue");
+				sqlArgs.put("taxTypeValue", parameter.getTaxTypeValue());
+			}
+
+			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
+			queryBuilder.append(" where ").append(whereQuery);
+		}
+        
+        if(activeOnly) {
+			queryBuilder.append(" and status = :status");
+			sqlArgs.put("status", CommonStatus.ACTIVE);
+		}
+
+        String query = sqlArgs.entrySet().stream()
+            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
+            .collect( Collectors.joining(" and ") );
+
+		var find = find(query, sqlArgs);
+
+		if(parameter.getPage() != null) {
+			find.page(parameter.getPage());
+		}
+
+		return find.project(TaxTypeDto.class).list();
+	}
     
 }

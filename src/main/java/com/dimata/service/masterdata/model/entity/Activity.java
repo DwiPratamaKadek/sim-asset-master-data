@@ -4,15 +4,16 @@ import java.util.Objects;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Entity
 @Table(name = "master_activity")
 @Data
-public class Activity extends PanacheEntityBase{
+@EqualsAndHashCode(callSuper=false)
+public class Activity{
     
     @Id
     @GeneratedValue(generator = "dimata_id_gen")

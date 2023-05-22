@@ -5,19 +5,20 @@ import java.util.List;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.dto.ActivityCategoryDto;
+import com.dimata.service.masterdata.dto.request.ActivityCategoryParam;
 import com.dimata.service.masterdata.model.body.ActivityCategoryBody;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
 import com.dimata.service.masterdata.service.crud.ActivityCategoryCrud;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.BeanParam;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
 
 @Path("/api")
@@ -60,15 +61,6 @@ public class ActivityCategoryController {
         return new ActivityCategoryCont(activityCategory.id);
     }
 
-    // //DELETE
-    // @DELETE
-    // @Path(PROTECTED + "/delete/{id}")
-    // @Transactional
-    // public Response delete(@RestPath long id){
-    //     ActivityCategory.deleteById(id);
-    //     return Response.ok().build();
-    // }
-
     //GET ALL
     @GET
     @Path(PROTECTED + "/listAll")
@@ -76,5 +68,15 @@ public class ActivityCategoryController {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var activityCategory = activityCategoryCrud.getAll();
         return activityCategory;
+    }
+
+    //GET BY PARAM
+    @GET
+    @Path(PROTECTED + "/list")
+    public List<ActivityCategoryDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam ActivityCategoryParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return activityCategoryCrud.findAllUsingParameter(param, true);
+    	//return activityCrud.getActivity(param);
     }
 }
