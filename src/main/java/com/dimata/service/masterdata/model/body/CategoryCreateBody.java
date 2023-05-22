@@ -1,7 +1,5 @@
 package com.dimata.service.masterdata.model.body;
 
-import java.util.Optional;
-
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.Category;
 

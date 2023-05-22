@@ -5,8 +5,6 @@ import java.util.Optional;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
 
-import jakarta.validation.constraints.NotNull;
-
 public record ActivityCategoryUpdateBody(
     Long id,
     String activityCategoryName,
