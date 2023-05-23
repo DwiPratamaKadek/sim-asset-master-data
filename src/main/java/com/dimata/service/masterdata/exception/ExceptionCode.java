@@ -14,11 +14,7 @@ public enum ExceptionCode {
 	JWT_SIG_NOT_VALID("Jwt signature not valid"),
 	ID_ALREADY_EXIST("Id already exist"),
 	//---------- HANYA MODIF DIBAGIAN BAWAH INI
-	WRONG_PAYLOAD_FORMAT("Wrong payload format"),
-	SCOPE_ALREADY_REGISTERED("Scope already registered"),
-	NOTIF_TOKEN_NOT_FOUND("Notif token not found"),
-	NOT_APP_NOTIF_KEY("Not app notif key"),
-	USER_FM_TOKEN_NOT_FOUND("User fm token not found");
+	ACTIVITY_NOT_FOUND("Activity not found");
 
 	@Getter
 	private final String message;

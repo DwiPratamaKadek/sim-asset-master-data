@@ -8,6 +8,8 @@ import org.jboss.resteasy.reactive.RestQuery;
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.ActivityDto;
 import com.dimata.service.masterdata.dto.request.ActivityParam;
+import com.dimata.service.masterdata.exception.DataNotFoundException;
+import com.dimata.service.masterdata.exception.ExceptionCode;
 import com.dimata.service.masterdata.model.body.ActivityCreateBody;
 import com.dimata.service.masterdata.model.body.ActivityUpdateBody;
 import com.dimata.service.masterdata.model.entity.Activity;
@@ -98,8 +100,15 @@ public class ActivityController {
     
     @GET
     @Path(MAINTAINER + "/ids")
-    public List<ActivityDto> findInId(@RestQuery List<Long> ids) {
-        return activityRepository.findInById(ids);
+    public List<ActivityDto> maintainerFindByIds(@RestQuery List<Long> ids) {
+        return activityRepository.findInByIdAsDto(ids);
+    }
+
+    @GET
+    @Path(MAINTAINER + "/id")
+    public ActivityDto maintainerFindById(@RestQuery Long id) {
+        return activityRepository.findByIdAsDto(id)
+            .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
     }
     
 }

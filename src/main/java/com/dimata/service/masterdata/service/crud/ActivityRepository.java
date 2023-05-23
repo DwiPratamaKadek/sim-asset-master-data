@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -60,8 +61,14 @@ public class ActivityRepository implements PanacheRepository<Activity>{
         return panacheQuery.list();
     }
 
-    public List<ActivityDto> findInById(List<Long> ids) {
+    public List<ActivityDto> findInByIdAsDto(List<Long> ids) {
         return find("id in (?1)", ids).project(ActivityDto.class).list();
+    }
+
+    public Optional<ActivityDto> findByIdAsDto(Long id) {
+        return find("id = ?1", id)
+            .project(ActivityDto.class)
+            .firstResultOptional();
     }
 
     public List<ActivityDto> findAllUsingParameter(ActivityParam parameter, boolean activeOnly) {
