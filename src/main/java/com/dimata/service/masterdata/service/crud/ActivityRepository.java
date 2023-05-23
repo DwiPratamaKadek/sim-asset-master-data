@@ -21,10 +21,10 @@ import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
-public class ActivityCrud implements PanacheRepository<Activity>{
+public class ActivityRepository implements PanacheRepository<Activity>{
 
 	@Inject
-	ActivityCrud activityCrud;
+	ActivityRepository activityCrud;
 
     private static final String ACTIVITY_DTO_SELECT_QUERY = 
 			"select *"
@@ -58,6 +58,10 @@ public class ActivityCrud implements PanacheRepository<Activity>{
     public List<Activity> getAll(){
         var panacheQuery = activityCrud.findAll();
         return panacheQuery.list();
+    }
+
+    public List<ActivityDto> findInById(List<Long> ids) {
+        return find("id in (?1)", ids).project(ActivityDto.class).list();
     }
 
     public List<ActivityDto> findAllUsingParameter(ActivityParam parameter, boolean activeOnly) {
