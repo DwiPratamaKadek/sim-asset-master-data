@@ -10,6 +10,7 @@ import com.dimata.service.masterdata.model.client.response.CompanyClientRes;
 import com.dimata.service.masterdata.model.client.response.DepartmentClientRes;
 import com.dimata.service.masterdata.model.client.response.DivisionClientRes;
 import com.dimata.service.masterdata.model.client.response.LocationClientRes;
+import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -37,5 +38,17 @@ public interface OrganizationClient {
     @Path("/api/v1/maintainer/location/id")
     @Retry(maxRetries = 3)
     LocationClientRes getLocationById(@RestQuery long id, @RestQuery long applicationId);
+    
+
+    default OrganizationClientRes getOrganization(
+    		long companyId,
+    		long departmentId,
+            long applicationId
+	) {
+    	var company = getCompanyById(companyId, applicationId);
+        var department = getDepartmentById(departmentId, applicationId);
+
+        return new OrganizationClientRes(company, department);
+    }
 
 }

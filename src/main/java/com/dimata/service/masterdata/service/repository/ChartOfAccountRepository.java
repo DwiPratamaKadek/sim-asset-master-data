@@ -11,29 +11,43 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 
+import com.dimata.service.masterdata.client.OrganizationClient;
 import com.dimata.service.masterdata.dto.ChartOfAccountDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.ChartOfAccountParam;
 import com.dimata.service.masterdata.model.body.ChartOfAccountCreateBody;
 import com.dimata.service.masterdata.model.body.ChartOfAccountUpdateBody;
+import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.ChartOfAccount;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 
 @ApplicationScoped
 public class ChartOfAccountRepository implements PanacheRepository<ChartOfAccount>{
+
+    @Inject
+    @RestClient
+    OrganizationClient organizationClient;
     
     @Inject
 	ChartOfAccountRepository chartOfAccountRepository;
 
     public ChartOfAccount create(@Valid ChartOfAccountCreateBody body){
         Objects.requireNonNull(body, "createInput");
-        return createInput(body);
+
+        var organization = organizationClient.getOrganization(
+        		body.companyId(), 
+        		body.departmentId(), 
+        		body.applicationId()
+		);
+
+        return createInput(body, organization);
     }
 
-    private ChartOfAccount createInput(ChartOfAccountCreateBody input){
-        var coa = input.mapToCreate();
+    private ChartOfAccount createInput(ChartOfAccountCreateBody input, OrganizationClientRes res){
+        var coa = input.mapToCreate(res);
         chartOfAccountRepository.persist(coa);
         return coa;
     }
@@ -41,15 +55,20 @@ public class ChartOfAccountRepository implements PanacheRepository<ChartOfAccoun
     public ChartOfAccount update(@Valid ChartOfAccountUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
         var coa = getById(body.id());
-        return updateInput(coa, body);
+        var organization = organizationClient.getOrganization(
+        		body.companyId(), 
+        		body.departmentId(), 
+        		body.applicationId()
+		);
+        return updateInput(coa, body, organization);
     }
 
     public ChartOfAccount getById(long id){
         return chartOfAccountRepository.findById(id);
     }
 
-    private ChartOfAccount updateInput(ChartOfAccount chartOfAccount, ChartOfAccountUpdateBody body){
-        return body.mapToUpdate(chartOfAccount);
+    private ChartOfAccount updateInput(ChartOfAccount chartOfAccount, ChartOfAccountUpdateBody body, OrganizationClientRes res){
+        return body.mapToUpdate(chartOfAccount, res);
     }
 
     public List<ChartOfAccount> getAll(){
