@@ -1,4 +1,4 @@
-package com.dimata.service.masterdata.service.crud;
+package com.dimata.service.masterdata.service.repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,10 +21,10 @@ import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
-public class ActivityCategoryCrud implements PanacheRepository<ActivityCategory>{
+public class ActivityCategoryRepository implements PanacheRepository<ActivityCategory>{
 
 	@Inject
-	ActivityCategoryCrud activityCategoryCrud;
+	ActivityCategoryRepository activityCategoryCrud;
 
     public ActivityCategory create(@Valid ActivityCategoryCreateBody body){
         Objects.requireNonNull(body, "createInput");

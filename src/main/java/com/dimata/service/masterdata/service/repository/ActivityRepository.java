@@ -1,4 +1,4 @@
-package com.dimata.service.masterdata.service.crud;
+package com.dimata.service.masterdata.service.repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;

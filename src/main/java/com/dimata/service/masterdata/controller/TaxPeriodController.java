@@ -10,7 +10,7 @@ import com.dimata.service.masterdata.dto.request.TaxPeriodParam;
 import com.dimata.service.masterdata.model.body.TaxPeriodCreateBody;
 import com.dimata.service.masterdata.model.body.TaxPeriodUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxPeriod;
-import com.dimata.service.masterdata.service.crud.TaxPeriodCrud;
+import com.dimata.service.masterdata.service.repository.TaxPeriodRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -22,14 +22,14 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.SecurityContext;
 
-@Path("/api")
+@Path(CommonStatic.V1)
 public class TaxPeriodController {
     public static final String BASE_URL = "/taxPeriod";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
     private record TaxPeriodCont(long taxPeriodId){}
 
     @Inject
-    TaxPeriodCrud taxPeriodCrud;
+    TaxPeriodRepository taxPeriodCrud;
 
     //CREATE
     @POST

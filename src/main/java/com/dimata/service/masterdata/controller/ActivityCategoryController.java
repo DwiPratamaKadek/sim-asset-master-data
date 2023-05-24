@@ -10,7 +10,7 @@ import com.dimata.service.masterdata.dto.request.ActivityCategoryParam;
 import com.dimata.service.masterdata.model.body.ActivityCategoryCreateBody;
 import com.dimata.service.masterdata.model.body.ActivityCategoryUpdateBody;
 import com.dimata.service.masterdata.model.entity.ActivityCategory;
-import com.dimata.service.masterdata.service.crud.ActivityCategoryCrud;
+import com.dimata.service.masterdata.service.repository.ActivityCategoryRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -22,7 +22,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.SecurityContext;
 
-@Path("/api")
+@Path(CommonStatic.V1)
 public class ActivityCategoryController {
     
     public static final String BASE_URL = "/activityCategory";
@@ -30,7 +30,7 @@ public class ActivityCategoryController {
     private record ActivityCategoryCont(long activityCategoryId){}
 
     @Inject
-    ActivityCategoryCrud activityCategoryCrud;
+    ActivityCategoryRepository activityCategoryCrud;
 
     //CREATE
     @POST

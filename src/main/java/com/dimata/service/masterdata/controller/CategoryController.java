@@ -10,7 +10,7 @@ import com.dimata.service.masterdata.dto.request.CategoryParam;
 import com.dimata.service.masterdata.model.body.CategoryCreateBody;
 import com.dimata.service.masterdata.model.body.CategoryUpdateBody;
 import com.dimata.service.masterdata.model.entity.Category;
-import com.dimata.service.masterdata.service.crud.CategoryCrud;
+import com.dimata.service.masterdata.service.repository.CategoryRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -22,14 +22,14 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.SecurityContext;
 
-@Path("/api")
+@Path(CommonStatic.V1)
 public class CategoryController {
     public static final String BASE_URL = "/category";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
     private record CategoryCont(long CategoryId){}
 
     @Inject
-    CategoryCrud categoryCrud;
+    CategoryRepository categoryCrud;
 
     //CREATE
     @POST

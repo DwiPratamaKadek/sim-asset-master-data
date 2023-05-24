@@ -10,7 +10,7 @@ import com.dimata.service.masterdata.dto.request.TaxTypeParam;
 import com.dimata.service.masterdata.model.body.TaxTypeCreateBody;
 import com.dimata.service.masterdata.model.body.TaxTypeUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxType;
-import com.dimata.service.masterdata.service.crud.TaxTypeCrud;
+import com.dimata.service.masterdata.service.repository.TaxTypeRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -22,14 +22,14 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.SecurityContext;
 
-@Path("/api")
+@Path(CommonStatic.V1)
 public class TaxTypeController {
     public static final String BASE_URL = "/taxType";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
     private record TaxTypeCont(long taxTypeId){}
 
     @Inject
-    TaxTypeCrud taxTypeCrud;
+    TaxTypeRepository taxTypeCrud;
 
     //CREATE
     @POST

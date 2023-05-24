@@ -1,6 +1,10 @@
 package com.dimata.service.masterdata.model.entity;
 
+import java.util.Date;
 import java.util.Objects;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 
@@ -40,6 +44,14 @@ public class Activity{
     @Column(name = "ACTIVITY_CATEGORY_ID")
     @NotNull
     public Long activityCategoryId;
+
+    @CreationTimestamp
+    @Column(name = "CREATED_AT")
+    public Date createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "UPDATED_AT")
+    public Date updatedAt;
 
     @Enumerated(EnumType.STRING)
     @NotNull

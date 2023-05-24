@@ -1,4 +1,4 @@
-package com.dimata.service.masterdata.service.crud;
+package com.dimata.service.masterdata.service.repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,10 +21,10 @@ import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 @ApplicationScoped
-public class TaxPeriodCrud implements PanacheRepository<TaxPeriod>{
+public class TaxPeriodRepository implements PanacheRepository<TaxPeriod>{
     
     @Inject
-    TaxPeriodCrud taxPeriodCrud;
+    TaxPeriodRepository taxPeriodCrud;
 
     public TaxPeriod create(@Valid TaxPeriodCreateBody body){
         Objects.requireNonNull(body, "createInput");

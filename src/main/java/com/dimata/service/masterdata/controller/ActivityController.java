@@ -13,7 +13,7 @@ import com.dimata.service.masterdata.exception.ExceptionCode;
 import com.dimata.service.masterdata.model.body.ActivityCreateBody;
 import com.dimata.service.masterdata.model.body.ActivityUpdateBody;
 import com.dimata.service.masterdata.model.entity.Activity;
-import com.dimata.service.masterdata.service.crud.ActivityRepository;
+import com.dimata.service.masterdata.service.repository.ActivityRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -27,7 +27,7 @@ import jakarta.ws.rs.core.Context;
 //import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
 
-@Path("/api")
+@Path(CommonStatic.V1)
 public class ActivityController {
     
     public static final String BASE_URL = "/activity";
