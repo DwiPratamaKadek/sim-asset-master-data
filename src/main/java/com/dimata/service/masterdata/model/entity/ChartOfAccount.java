@@ -35,9 +35,17 @@ public class ChartOfAccount {
     @NotNull
     private Long companyId;
 
+    @Column(name = "COMPANY_NAME")
+    @NotNull
+    private String companyName;
+
     @Column(name = "XK_DEPARTMENT_ID")
     @NotNull
     private Long departmentId;
+
+    @Column(name = "DEPARMENT_NAME")
+    @NotNull
+    private String departmentName;
 
     @Column(name = "GROUP_ACCOUNT")
     private Integer groupAccount;

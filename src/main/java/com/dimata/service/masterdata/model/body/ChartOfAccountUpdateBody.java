@@ -4,12 +4,14 @@ import java.util.Optional;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.enums.NormalSign;
+import com.dimata.service.masterdata.model.client.response.CompanyClientRes;
+import com.dimata.service.masterdata.model.client.response.DepartmentClientRes;
 import com.dimata.service.masterdata.model.entity.ChartOfAccount;
 
 public record ChartOfAccountUpdateBody(
     Long id,
-    Long companyId,
-    Long departmentId,
+    CompanyClientRes companyClientRes,
+    DepartmentClientRes departmentClientRes,
     Integer groupAccount,
     NormalSign normalSign,
     String code,
@@ -24,8 +26,8 @@ public record ChartOfAccountUpdateBody(
     public ChartOfAccountUpdateBody withId(long id){
         return new ChartOfAccountUpdateBody(
             id,
-            companyId,
-            departmentId,
+            companyClientRes,
+            departmentClientRes,
             groupAccount,
             normalSign,
             code,
@@ -40,8 +42,10 @@ public record ChartOfAccountUpdateBody(
     }
 
     public ChartOfAccount mapToUpdate(ChartOfAccount coa){
-        coa.setCompanyId(Optional.ofNullable(companyId).orElse(coa.getCompanyId()));
-        coa.setDepartmentId((Optional.ofNullable(departmentId).orElse(coa.getDepartmentId())));
+        coa.setCompanyId(Optional.ofNullable(companyClientRes.id()).orElse(coa.getCompanyId()));
+        coa.setCompanyName(Optional.ofNullable(companyClientRes.name()).orElse(coa.getCompanyName()));
+        coa.setDepartmentId((Optional.ofNullable(departmentClientRes.id()).orElse(coa.getDepartmentId())));
+        coa.setDepartmentName(Optional.ofNullable(departmentClientRes.name()).orElse(coa.getDepartmentName()));
         coa.setGroupAccount((Optional.ofNullable(groupAccount).orElse(coa.getGroupAccount())));
         coa.setNormalSign((Optional.ofNullable(normalSign).orElse(coa.getNormalSign())));
         coa.setCode((Optional.ofNullable(code).orElse(coa.getCode())));

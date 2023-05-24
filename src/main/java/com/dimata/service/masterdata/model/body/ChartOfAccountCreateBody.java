@@ -2,12 +2,14 @@ package com.dimata.service.masterdata.model.body;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.enums.NormalSign;
+import com.dimata.service.masterdata.model.client.response.CompanyClientRes;
+import com.dimata.service.masterdata.model.client.response.DepartmentClientRes;
 import com.dimata.service.masterdata.model.entity.ChartOfAccount;
 
 public record ChartOfAccountCreateBody(
     Long id,
-    Long companyId,
-    Long departmentId,
+    CompanyClientRes companyClientRes,
+    DepartmentClientRes departmentClientRes,
     Integer groupAccount,
     NormalSign normalSign,
     String code,
@@ -22,8 +24,8 @@ public record ChartOfAccountCreateBody(
     public ChartOfAccountCreateBody withId(long id){
         return new ChartOfAccountCreateBody(
             id,
-            companyId,
-            departmentId,
+            companyClientRes,
+            departmentClientRes,
             groupAccount,
             normalSign,
             code,
@@ -39,8 +41,10 @@ public record ChartOfAccountCreateBody(
 
     public ChartOfAccount mapToCreate(){
         var coa = new ChartOfAccount();
-        coa.setCompanyId(companyId);
-        coa.setDepartmentId(departmentId);
+        coa.setCompanyId(companyClientRes.id());
+        coa.setCompanyName(companyClientRes.name());
+        coa.setDepartmentId(departmentClientRes.id());
+        coa.setDepartmentName(departmentClientRes.name());
         coa.setGroupAccount(groupAccount);
         coa.setNormalSign(normalSign);
         coa.setCode(code);
