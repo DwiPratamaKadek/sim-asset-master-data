@@ -32,26 +32,26 @@ public class Activity{
 
     @Column(name = "ACTIVITY_NAME")
     @NotNull
-    public String activityName;
+    private String activityName;
 
     @Column(name = "ACTIVITY_DESC")
-    public String activityDesc;
+    private String activityDesc;
 
     @Column(name = "ACTIVITY_CATEGORY_NAME")
     @NotNull
-    public String activityCategoryName;
+    private String activityCategoryName;
 
     @Column(name = "ACTIVITY_CATEGORY_ID")
     @NotNull
-    public Long activityCategoryId;
+    private Long activityCategoryId;
 
     @CreationTimestamp
     @Column(name = "CREATED_AT")
-    public Date createdAt;
+    private Date createdAt;
 
     @UpdateTimestamp
     @Column(name = "UPDATED_AT")
-    public Date updatedAt;
+    private Date updatedAt;
 
     @Enumerated(EnumType.STRING)
     @NotNull

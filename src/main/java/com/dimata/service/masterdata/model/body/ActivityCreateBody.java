@@ -29,10 +29,10 @@ public record ActivityCreateBody(
 
     public Activity mapToCreate(){
         var activity = new Activity();
-        activity.activityName = activityName;
-        activity.activityDesc = activityDesc;
-        activity.activityCategoryName = activityCategoryName;
-        activity.activityCategoryId = activityCategoryId;
+        activity.setActivityName(activityName);
+        activity.setActivityDesc(activityDesc);
+        activity.setActivityCategoryId(activityCategoryId);
+        activity.setActivityCategoryName(activityCategoryName);
         activity.setStatus(status);
         return activity;
     }

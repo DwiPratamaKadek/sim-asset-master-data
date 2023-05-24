@@ -26,10 +26,10 @@ public record ActivityUpdateBody(
     }
 
     public Activity mapToUpdate(Activity activity){
-        activity.activityName = Optional.ofNullable(activityName).orElse(activity.activityName);
-        activity.activityDesc = Optional.ofNullable(activityDesc).orElse(activity.activityDesc);
-        activity.activityCategoryName = Optional.ofNullable(activityCategoryName).orElse(activity.activityCategoryName);
-        activity.activityCategoryId = Optional.ofNullable(activityCategoryId).orElse(activity.activityCategoryId);
+        activity.setActivityName(Optional.ofNullable(activityName).orElse(activity.getActivityName()));
+        activity.setActivityDesc(Optional.ofNullable(activityDesc).orElse(activity.getActivityDesc()));
+        activity.setActivityCategoryName(Optional.ofNullable(activityCategoryName).orElse(activity.getActivityCategoryName()));
+        activity.setActivityCategoryId(Optional.ofNullable(activityCategoryId).orElse(activity.getActivityCategoryId()));
         activity.setStatus(Optional.ofNullable(status()).orElse(activity.getStatus()));
         return activity;
     }

@@ -1,0 +1,20 @@
+CREATE TABLE `master_chart_of_account` (
+    `CHART_OF_ACCOUNT_ID` bigint(20) NOT NULL,
+    `XK_COMPANY_ID` bigint(20) NOT NULL,
+    `XK_DEPARTMENT_ID` bigint(20) NOT NULL,
+    `GROUP_ACCOUNT` int(3) NOT NULL,
+    `NORMAL_SIGN` ENUM('DEBET', 'KREDIT'),
+    `CODE` varchar(56) NOT NULL,
+    `NAME` varchar(56) NOT NULL,
+    `BUDGET` double DEFAULT NULL,
+    `LEVEL` int(3) NOT NULL,
+    `TYPE` int(3) NOT NULL,
+    `PARENT_ID` bigint(20),
+    `STATUS` ENUM('ACTIVE', 'DEACTIVATE', 'DRAFT'),
+    `CREATED_AT` datetime,
+    `UPDATED_AT` datetime,
+    `XK_APPLICATION_ID` bigint(20),
+    PRIMARY KEY (`CHART_OF_ACCOUNT_ID`),
+    KEY `PARENT_ID` (`PARENT_ID`),
+    CONSTRAINT `X_PARENT_REFERENCE` FOREIGN KEY (`PARENT_ID`) REFERENCES `master_chart_of_account` (`CHART_OF_ACCOUNT_ID`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
