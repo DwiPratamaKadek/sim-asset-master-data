@@ -39,6 +39,22 @@ public class ChartOfAccount {
     @NotNull
     private String companyName;
 
+    @Column(name = "XK_DIVISION_ID")
+    @NotNull
+    private Long divisionId;
+
+    @Column(name = "DIVISION_NAME")
+    @NotNull
+    private String divisionName;
+
+    @Column(name = "XK_LOCATION_ID")
+    @NotNull
+    private Long locationId;
+
+    @Column(name = "LOCATION_NAME")
+    @NotNull
+    private String LocationName;
+
     @Column(name = "XK_DEPARTMENT_ID")
     @NotNull
     private Long departmentId;

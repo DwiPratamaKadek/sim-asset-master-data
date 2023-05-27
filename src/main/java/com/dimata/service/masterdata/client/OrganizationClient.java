@@ -42,13 +42,15 @@ public interface OrganizationClient {
 
     default OrganizationClientRes getOrganization(
     		long companyId,
-    		long departmentId,
+            long departmentId,
+            long divisionId,
+            long locationId,
             long applicationId
 	) {
     	var company = getCompanyById(companyId, applicationId);
         var department = getDepartmentById(departmentId, applicationId);
-
-        return new OrganizationClientRes(company, department);
+        var division = getDivisionById(divisionId, applicationId);
+        var location = getLocationById(locationId, applicationId);
+        return new OrganizationClientRes(company, department, division, location);
     }
-
 }

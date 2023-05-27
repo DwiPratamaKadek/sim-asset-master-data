@@ -2,8 +2,6 @@ package com.dimata.service.masterdata.model.body;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.enums.NormalSign;
-import com.dimata.service.masterdata.model.client.response.CompanyClientRes;
-import com.dimata.service.masterdata.model.client.response.DepartmentClientRes;
 import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.ChartOfAccount;
 
@@ -13,8 +11,9 @@ public record ChartOfAccountCreateBody(
     Long id,
     @NotNull(message = "companyId is required") 
     Long companyId,
-    @NotNull(message = "departmentId is required")
+    Long divisionId,
     Long departmentId,
+    Long locationId,
     Integer groupAccount,
     NormalSign normalSign,
     String code,
@@ -30,7 +29,9 @@ public record ChartOfAccountCreateBody(
         return new ChartOfAccountCreateBody(
             id,
             companyId,
+            divisionId,
             departmentId,
+            locationId,
             groupAccount,
             normalSign,
             code,
@@ -48,8 +49,12 @@ public record ChartOfAccountCreateBody(
         var coa = new ChartOfAccount();
         coa.setCompanyId(res.companyClientRes().id());
         coa.setCompanyName(res.companyClientRes().name());
+        coa.setDivisionId(res.divisionClientRes().id());
+        coa.setDivisionName(res.divisionClientRes().name());
         coa.setDepartmentId(res.departmentClientRes().id());
         coa.setDepartmentName(res.departmentClientRes().name());
+        coa.setLocationId(res.locationClientRes().id());
+        coa.setLocationName(res.locationClientRes().locationName());
         coa.setGroupAccount(groupAccount);
         coa.setNormalSign(normalSign);
         coa.setCode(code);

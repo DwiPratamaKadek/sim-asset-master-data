@@ -8,7 +8,9 @@ package com.dimata.service.masterdata.model.client.response;
  */
 public record OrganizationClientRes(
 		CompanyClientRes companyClientRes,
-        DepartmentClientRes departmentClientRes
+        DepartmentClientRes departmentClientRes,
+        DivisionClientRes divisionClientRes,
+        LocationClientRes locationClientRes
 ) {
 
 }

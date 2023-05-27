@@ -38,8 +38,10 @@ public class ChartOfAccountRepository implements PanacheRepository<ChartOfAccoun
         Objects.requireNonNull(body, "createInput");
 
         var organization = organizationClient.getOrganization(
-        		body.companyId(), 
-        		body.departmentId(), 
+        		body.companyId(),
+                body.divisionId(),
+        		body.departmentId(),
+                body.locationId(),
         		body.applicationId()
 		);
 
@@ -56,8 +58,10 @@ public class ChartOfAccountRepository implements PanacheRepository<ChartOfAccoun
         Objects.requireNonNull(body, "updateInput");
         var coa = getById(body.id());
         var organization = organizationClient.getOrganization(
-        		body.companyId(), 
-        		body.departmentId(), 
+        		body.companyId(),
+                body.divisionId(),
+        		body.departmentId(),
+                body.locationId(),
         		body.applicationId()
 		);
         return updateInput(coa, body, organization);
