@@ -1,0 +1,74 @@
+package com.dimata.service.masterdata.controller;
+
+import java.util.List;
+
+import org.jboss.resteasy.reactive.RestPath;
+
+import com.dimata.service.masterdata.core.util.CommonStatic;
+import com.dimata.service.masterdata.dto.PaymentSystemDto;
+import com.dimata.service.masterdata.dto.request.PaymentSystemParam;
+import com.dimata.service.masterdata.model.body.PaymentSystemCreateBody;
+import com.dimata.service.masterdata.model.body.PaymentSystemUpdateBody;
+import com.dimata.service.masterdata.model.entity.PaymentSystem;
+import com.dimata.service.masterdata.service.repository.PaymentSystemRepository;
+
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.BeanParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.SecurityContext;
+
+@Path(CommonStatic.V1)
+public class PaymentSystemController {
+        
+    public static final String BASE_URL = "/paymentSystem";
+    public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    private record PaymentSystemCont(long id){}
+    
+    @Inject
+    PaymentSystemRepository paymentSystemRepository;
+    
+    //CREATE
+    @POST
+    @Path(PROTECTED + "/create")
+    @Transactional
+    public PaymentSystemCont protectCreate(@Context SecurityContext identity, PaymentSystemCreateBody body){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var paymentSystem = paymentSystemRepository.create(body);
+        return new PaymentSystemCont(paymentSystem.getId());
+    }
+
+    //GET DATA BY ID
+    @GET
+    @Path(PROTECTED + "/{id}")
+    public PaymentSystem protectGetById(@Context SecurityContext identity,@RestPath long id) {
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var paymentSystem = paymentSystemRepository.getById(id);
+        return paymentSystem;
+    }
+
+    //UPDATE
+    @PUT
+    @Path(PROTECTED + "/{id}/update")
+    @Transactional
+    public PaymentSystemCont protectUpdate(@Context SecurityContext identity, PaymentSystemUpdateBody body, @RestPath long id){
+        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
+        var updateBody = body.withId(id);
+        var paymentSystem = paymentSystemRepository.update(updateBody);
+        return new PaymentSystemCont(paymentSystem.getId());
+    }
+
+    //GET BY PARAM
+    @GET
+    @Path(PROTECTED + "/list")
+    public List<PaymentSystemDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return paymentSystemRepository.findAllUsingParameter(param, true);
+    }
+    
+}

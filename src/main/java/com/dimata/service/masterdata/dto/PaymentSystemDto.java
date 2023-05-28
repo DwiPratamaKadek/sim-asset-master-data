@@ -1,0 +1,14 @@
+package com.dimata.service.masterdata.dto;
+
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+@RegisterForReflection
+public record PaymentSystemDto(
+    Long id,
+    String accountNumber,
+    String name,
+    String bankName,
+    String bankLocation,
+    String swiftCode
+) {
+}
