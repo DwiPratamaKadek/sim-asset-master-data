@@ -20,36 +20,36 @@ import jakarta.ws.rs.Path;
 public interface OrganizationClient {
 
     @GET
-    @Path("/api/v1/protect/companies/id")
+    @Path("/api/v1/maintainer/companies/id")
     @Retry(maxRetries = 3)
     CompanyClientRes getCompanyById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/protect/divisions/id")
+    @Path("/api/v1/maintainer/divisions/id")
     @Retry(maxRetries = 3)
     DivisionClientRes getDivisionById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/protect/departments/id")
+    @Path("/api/v1/maintainer/departments/id")
     @Retry(maxRetries = 3)
     DepartmentClientRes getDepartmentById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/protect/location/id")
+    @Path("/api/v1/maintainer/location/id")
     @Retry(maxRetries = 3)
     LocationClientRes getLocationById(@RestQuery long id, @RestQuery long applicationId);
     
 
     default OrganizationClientRes getOrganization(
     		long companyId,
-            long departmentId,
             long divisionId,
+            long departmentId,
             long locationId,
             long applicationId
 	) {
     	var company = getCompanyById(companyId, applicationId);
-        var department = getDepartmentById(departmentId, applicationId);
         var division = getDivisionById(divisionId, applicationId);
+        var department = getDepartmentById(departmentId, applicationId);
         var location = getLocationById(locationId, applicationId);
         return new OrganizationClientRes(company, department, division, location);
     }
