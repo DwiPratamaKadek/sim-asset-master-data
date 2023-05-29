@@ -20,22 +20,22 @@ import jakarta.ws.rs.Path;
 public interface OrganizationClient {
 
     @GET
-    @Path("/api/v1/maintainer/companies/id")
+    @Path("/api/v1/protect/companies/id")
     @Retry(maxRetries = 3)
     CompanyClientRes getCompanyById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/maintainer/divisions/id")
+    @Path("/api/v1/protect/divisions/id")
     @Retry(maxRetries = 3)
     DivisionClientRes getDivisionById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/maintainer/departments/id")
+    @Path("/api/v1/protect/departments/id")
     @Retry(maxRetries = 3)
     DepartmentClientRes getDepartmentById(@RestQuery long id, @RestQuery long applicationId);
 
     @GET
-    @Path("/api/v1/maintainer/location/id")
+    @Path("/api/v1/protect/location/id")
     @Retry(maxRetries = 3)
     LocationClientRes getLocationById(@RestQuery long id, @RestQuery long applicationId);
     
