@@ -3,10 +3,13 @@ package com.dimata.service.masterdata.controller;
 import java.util.List;
 
 import org.jboss.resteasy.reactive.RestPath;
+import org.jboss.resteasy.reactive.RestQuery;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.PaymentSystemDto;
 import com.dimata.service.masterdata.dto.request.PaymentSystemParam;
+import com.dimata.service.masterdata.exception.DataNotFoundException;
+import com.dimata.service.masterdata.exception.ExceptionCode;
 import com.dimata.service.masterdata.model.body.PaymentSystemCreateBody;
 import com.dimata.service.masterdata.model.body.PaymentSystemUpdateBody;
 import com.dimata.service.masterdata.model.entity.PaymentSystem;
@@ -27,6 +30,7 @@ public class PaymentSystemController {
         
     public static final String BASE_URL = "/paymentSystem";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    public static final String MAINTAINER = CommonStatic.MAINTAINER + BASE_URL;
     private record PaymentSystemCont(long id){}
     
     @Inject
@@ -71,4 +75,18 @@ public class PaymentSystemController {
     	return paymentSystemRepository.findAllUsingParameter(param, true);
     }
     
+    // Maintainer Section
+    
+    @GET
+    @Path(PROTECTED + "/ids")
+    public List<PaymentSystemDto> maintainerFindByIds(@RestQuery List<Long> ids) {
+        return paymentSystemRepository.findInByIdAsDto(ids);
+    }
+
+    @GET
+    @Path(PROTECTED + "/id")
+    public PaymentSystemDto maintainerFindById(@RestQuery Long id) {
+        return paymentSystemRepository.findByIdAsDto(id)
+            .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
+    }
 }

@@ -3,10 +3,13 @@ package com.dimata.service.masterdata.controller;
 import java.util.List;
 
 import org.jboss.resteasy.reactive.RestPath;
+import org.jboss.resteasy.reactive.RestQuery;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.TaxTypeDto;
 import com.dimata.service.masterdata.dto.request.TaxTypeParam;
+import com.dimata.service.masterdata.exception.DataNotFoundException;
+import com.dimata.service.masterdata.exception.ExceptionCode;
 import com.dimata.service.masterdata.model.body.TaxTypeCreateBody;
 import com.dimata.service.masterdata.model.body.TaxTypeUpdateBody;
 import com.dimata.service.masterdata.model.entity.TaxType;
@@ -26,10 +29,11 @@ import jakarta.ws.rs.core.SecurityContext;
 public class TaxTypeController {
     public static final String BASE_URL = "/taxType";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    public static final String MAINTAINER = CommonStatic.MAINTAINER + BASE_URL;
     private record TaxTypeCont(long taxTypeId){}
 
     @Inject
-    TaxTypeRepository taxTypeCrud;
+    TaxTypeRepository taxTypeRepository;
 
     //CREATE
     @POST
@@ -37,7 +41,7 @@ public class TaxTypeController {
     @Transactional
     public TaxTypeCont protectCreate(@Context SecurityContext identity, TaxTypeCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var taxType = taxTypeCrud.create(body);
+        var taxType = taxTypeRepository.create(body);
         return new TaxTypeCont(taxType.id);
     }
 
@@ -46,7 +50,7 @@ public class TaxTypeController {
     @Path(PROTECTED + "/{id}")
     public TaxType protectGetById(@Context SecurityContext identity,@RestPath long id) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var taxType = taxTypeCrud.getById(id);
+        var taxType = taxTypeRepository.getById(id);
         return taxType;
     }
 
@@ -57,7 +61,7 @@ public class TaxTypeController {
     public TaxTypeCont protectUpdate(@Context SecurityContext identity, TaxTypeUpdateBody body, @RestPath long id){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var updateBody = body.withId(id);
-        var taxType = taxTypeCrud.update(updateBody);
+        var taxType = taxTypeRepository.update(updateBody);
         return new TaxTypeCont(taxType.id);
     }
 
@@ -66,7 +70,7 @@ public class TaxTypeController {
     @Path(PROTECTED + "/listAll")
     public List<TaxType> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var taxType = taxTypeCrud.getAll();
+        var taxType = taxTypeRepository.getAll();
         return taxType;
     }
 
@@ -76,7 +80,22 @@ public class TaxTypeController {
     public List<TaxTypeDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam TaxTypeParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return taxTypeCrud.findAllUsingParameter(param, true);
+    	return taxTypeRepository.findAllUsingParameter(param, true);
     	//return activityCrud.getActivity(param);
+    }
+    
+    // Maintainer Section
+    
+    @GET
+    @Path(MAINTAINER + "/ids")
+    public List<TaxTypeDto> maintainerFindByIds(@RestQuery List<Long> ids) {
+        return taxTypeRepository.findInByIdAsDto(ids);
+    }
+
+    @GET
+    @Path(MAINTAINER + "/id")
+    public TaxTypeDto maintainerFindById(@RestQuery Long id) {
+        return taxTypeRepository.findByIdAsDto(id)
+            .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
     }
 }

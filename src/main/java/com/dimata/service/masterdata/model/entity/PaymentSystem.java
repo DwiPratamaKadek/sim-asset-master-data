@@ -35,31 +35,31 @@ public class PaymentSystem {
 
     @Column(name = "ACCOUNT_NUMBER")
     @NotNull
-    public String accountNumber;
+    private String accountNumber;
 
     @Column(name = "NAME")
     @NotNull
-    public String name;
+    private String name;
 
     @Column(name = "BANK_NAME")
     @NotNull
-    public String bankName;
+    private String bankName;
 
     @Column(name = "BANK_LOCATION")
     @NotNull
-    public String bankLocation;
+    private String bankLocation;
 
     @Column(name = "SWIFT_CODE")
     @NotNull
-    public String swiftCode;
+    private String swiftCode;
 
     @CreationTimestamp
     @Column(name = "CREATED_AT")
-    public Date createdAt;
+    private Date createdAt;
 
     @UpdateTimestamp
     @Column(name = "UPDATED_AT")
-    public Date updatedAt;
+    private Date updatedAt;
 
     @Enumerated(EnumType.STRING)
     @NotNull

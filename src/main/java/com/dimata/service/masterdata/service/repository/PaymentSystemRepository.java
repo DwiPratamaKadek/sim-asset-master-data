@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -49,6 +50,16 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
 
     private PaymentSystem updateInput(PaymentSystem paymentSystem, PaymentSystemUpdateBody body){
         return body.mapToUpdate(paymentSystem);
+    }
+
+    public List<PaymentSystemDto> findInByIdAsDto(List<Long> ids) {
+        return find("id in (?1)", ids).project(PaymentSystemDto.class).list();
+    }
+
+    public Optional<PaymentSystemDto> findByIdAsDto(Long id) {
+        return find("id = ?1", id)
+            .project(PaymentSystemDto.class)
+            .firstResultOptional();
     }
 
     public List<PaymentSystemDto> findAllUsingParameter(PaymentSystemParam parameter, boolean activeOnly) {

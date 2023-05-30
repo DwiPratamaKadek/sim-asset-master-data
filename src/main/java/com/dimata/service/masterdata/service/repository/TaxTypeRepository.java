@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -55,6 +56,16 @@ public class TaxTypeRepository implements PanacheRepository<TaxType>{
     public List<TaxType> getAll(){
         var panacheQuery = taxTypeCrud.findAll();
         return panacheQuery.list();
+    }
+
+    public List<TaxTypeDto> findInByIdAsDto(List<Long> ids) {
+        return find("id in (?1)", ids).project(TaxTypeDto.class).list();
+    }
+
+    public Optional<TaxTypeDto> findByIdAsDto(Long id) {
+        return find("id = ?1", id)
+            .project(TaxTypeDto.class)
+            .firstResultOptional();
     }
     
     public List<TaxTypeDto> findAllUsingParameter(TaxTypeParam parameter, boolean activeOnly) {
