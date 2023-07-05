@@ -18,15 +18,17 @@ public class DimataUserPrincipal implements Principal {
     private final HeaderType headerType;
     private final Long userId;
     private final Long appId;
+    private final Long tenantId;
     private final Claims claims;
 
     public DimataUserPrincipal(Claims claims) {
         Objects.requireNonNull(claims, "claims is required");
         this.claims = claims;
         this.appId = claims.get(BodyPayload.APP_ID, Long.class);
+        this.tenantId = claims.get(BodyPayload.TENANT_ID, Long.class);
         
         var tempUserId = claims.get(BodyPayload.USER_ID, String.class);
-        if(tempUserId == null || !NumberUtils.isParsable(tempUserId)) {
+        if(!NumberUtils.isParsable(tempUserId)) {
             headerType = HeaderType.SERVICE;
             userId = null;
         }else {

@@ -2,6 +2,7 @@ package com.dimata.service.masterdata.model.entity;
 
 import java.util.Objects;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
@@ -16,29 +17,41 @@ public class Category{
     @Id
     @GeneratedValue(generator = "dimata_id_gen")
     @Column(name = "CATEGORY_ID")
-    public Long id;
+    private Long id;
 
     @Column(name = "CATEGORY_CODE")
-    public String categoryCode;
+    private String categoryCode;
 
     @Column(name = "CATEGORY_NAME")
-    public String categoryName;
+    private String categoryName;
 
     @Column(name = "CATEGORY_POINT")
-    public Integer categoryPoint;
+    private Integer categoryPoint;
 
+    @NotBlank
     @Column(name = "CATEGORY_DESC")
-    public String categoryDesc;
+    private String categoryDesc;
 
-    @Column(name = "CATEGORY_PARENT")
-    public Long categoryParent;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CATEGORY_PARENT")
+    private Category categoryParent;
 
     @Column(name = "CATEGORY_TYPE")
-    public String categoryType;
+    private String categoryType;
 
     @Enumerated(EnumType.STRING)
     @NotNull
     private CommonStatus status;
+
+    @NotNull
+    @Column(name = "XK_TENANT_ID")
+    private Long tenantId;
+
+    @Column(name = "XK_COA_ID")
+    private Long coaId;
+
+    @Column(name = "XK_COA_NAME")
+    private String coaName;
 
     public void setStatus(CommonStatus status) {
         this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);

@@ -1,0 +1,1 @@
+alter table master_category add constraint FKppk81ij6wthyv9no4iidnx104 foreign key (CATEGORY_PARENT) references master_category (CATEGORY_ID);

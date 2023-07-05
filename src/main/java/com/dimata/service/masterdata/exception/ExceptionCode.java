@@ -14,7 +14,9 @@ public enum ExceptionCode {
 	JWT_SIG_NOT_VALID("Jwt signature not valid"),
 	ID_ALREADY_EXIST("Id already exist"),
 	//---------- HANYA MODIF DIBAGIAN BAWAH INI
-	ACTIVITY_NOT_FOUND("Activity not found");
+	ACTIVITY_NOT_FOUND("Activity not found"),
+	CATEGORY_NOT_FOUND("Category not found")
+	;
 
 	@Getter
 	private final String message;

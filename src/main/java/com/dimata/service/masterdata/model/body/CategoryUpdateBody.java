@@ -3,40 +3,37 @@ package com.dimata.service.masterdata.model.body;
 import java.util.Optional;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.client.response.CoaClientRes;
 import com.dimata.service.masterdata.model.entity.Category;
+import jakarta.validation.constraints.NotNull;
+import lombok.With;
 
 public record CategoryUpdateBody(
-    Long id,
-    String categoryCode,
-    String categoryName,
-    Integer categoryPoint,
-    String categoryDesc,
-    Long categoryParent,
-    String categoryType,
-    CommonStatus status
+        String categoryCode,
+        String categoryName,
+        Integer categoryPoint,
+        String categoryDesc,
+        Long categoryParent,
+        String categoryType,
+        CommonStatus status,
+        Long coaId,
+        @With @NotNull Long tenantId
 ) {
-    public CategoryUpdateBody withId(long id){
-        return new CategoryUpdateBody(
-            id,
-            categoryCode,
-            categoryName,
-            categoryPoint,
-            categoryDesc,
-            categoryParent,
-            categoryType,
-            status
-        );
-    }
-
-    public Category mapToUpdate(Category category){
-        category.categoryCode = Optional.ofNullable(categoryCode).orElse(category.categoryCode);
-        category.categoryName = Optional.ofNullable(categoryName).orElse(category.categoryName);
-        category.categoryPoint = Optional.ofNullable(categoryPoint).orElse(category.categoryPoint);
-        category.categoryDesc = Optional.ofNullable(categoryDesc).orElse(category.categoryDesc);
-        category.categoryParent = Optional.ofNullable(categoryParent).orElse(category.categoryParent);
-        category.categoryType = Optional.ofNullable(categoryType).orElse(category.categoryType);
+    public Category mapToUpdate(Category category, Category parent, CoaClientRes coa) {
+        category.setCategoryCode(Optional.ofNullable(categoryCode).orElse(category.getCategoryCode()));
+        category.setCategoryName(Optional.ofNullable(categoryName).orElse(category.getCategoryName()));
+        category.setCategoryPoint(Optional.ofNullable(categoryPoint).orElse(category.getCategoryPoint()));
+        category.setCategoryDesc(Optional.ofNullable(categoryDesc).orElse(category.getCategoryDesc()));
+        if (parent != null) {
+            category.setCategoryParent(parent);
+        }
+        if(coa != null) {
+            category.setCoaId(coa.id());
+            category.setCoaName(coa.name());
+        }
+        category.setCategoryType(Optional.ofNullable(categoryType).orElse(category.getCategoryType()));
         category.setStatus(Optional.ofNullable(status()).orElse(category.getStatus()));
         return category;
     }
-    
+
 }

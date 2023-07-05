@@ -27,6 +27,7 @@ public class BodyPayload {
     public static final String NOT_BERFORE = "nbf";
     public static final String USER_ID = "userId";
     public static final String FIREBASE_UID = "firebaseUid";
+    public static final String TENANT_ID = "tenantId";
 
     /**
      * issuer didalam jwt disingkat <b>iss</b>, merupakan identitas unik siapa / darimana JWT ini dibuat.

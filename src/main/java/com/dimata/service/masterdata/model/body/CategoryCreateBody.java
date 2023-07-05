@@ -1,47 +1,44 @@
 package com.dimata.service.masterdata.model.body;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.client.response.CoaClientRes;
 import com.dimata.service.masterdata.model.entity.Category;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.With;
 
 public record CategoryCreateBody(
-    Long id,
-    @NotNull(message = "Category Code Is Required")
-    String categoryCode,
-    @NotNull(message = "Category Name Is Required")
-    String categoryName,
-    @NotNull(message = "Category Point Is Required")
-    Integer categoryPoint,
-    String categoryDesc,
-    Long categoryParent,
-    @NotNull(message = "Category Type Is Required")
-    String categoryType,
-    CommonStatus status
+        @NotNull(message = "Category Code Is Required")
+        String categoryCode,
+        @NotNull(message = "Category Name Is Required")
+        String categoryName,
+        @NotNull(message = "Category Point Is Required")
+        Integer categoryPoint,
+        @NotBlank String categoryDesc,
+        Long categoryParent,
+        @NotNull(message = "Category Type Is Required")
+        String categoryType,
+        CommonStatus status,
+        Long coaId,
+        @With @NotNull Long tenantId
 ) {
-    public CategoryCreateBody withId(long id){
-        return new CategoryCreateBody(
-            id,
-            categoryCode,
-            categoryName,
-            categoryPoint,
-            categoryDesc,
-            categoryParent,
-            categoryType,
-            status
-        );
-    }
 
-    public Category mapToCreate(){
+    public Category mapToCreate(Category parent, CoaClientRes coa) {
         var category = new Category();
-        category.categoryCode = categoryCode;
-        category.categoryName = categoryName;
-        category.categoryPoint = categoryPoint;
-        category.categoryDesc = categoryDesc;
-        category.categoryParent = categoryParent;
-        category.categoryType = categoryType;
+        category.setCategoryCode(categoryCode);
+        category.setCategoryName(categoryName);
+        category.setCategoryPoint(categoryPoint);
+        category.setCategoryDesc(categoryDesc);
+        category.setCategoryParent(parent);
+        category.setCategoryType(categoryType);
         category.setStatus(status);
+        category.setTenantId(tenantId);
+        if(coa != null) {
+            category.setCoaId(coa.id());
+            category.setCoaName(coa.name());
+        }
         return category;
     }
-    
+
 }
