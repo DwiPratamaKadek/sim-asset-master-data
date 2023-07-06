@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.model.entity;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 import jakarta.validation.constraints.NotBlank;
@@ -52,6 +53,12 @@ public class Category{
 
     @Column(name = "XK_COA_NAME")
     private String coaName;
+
+    @Column(name = "XK_COA_CODE")
+    public String coaCode;
+
+    @Column(name = "XK_COA_BUDGET")
+    public BigDecimal coaBudget;
 
     public void setStatus(CommonStatus status) {
         this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);

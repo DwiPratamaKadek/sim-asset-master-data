@@ -8,6 +8,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.With;
 
+import java.math.BigDecimal;
+
 public record CategoryCreateBody(
         @NotNull(message = "Category Code Is Required")
         String categoryCode,
@@ -37,6 +39,8 @@ public record CategoryCreateBody(
         if(coa != null) {
             category.setCoaId(coa.id());
             category.setCoaName(coa.name());
+            category.setCoaCode(coa.code());
+            category.setCoaBudget(coa.budget());
         }
         return category;
     }

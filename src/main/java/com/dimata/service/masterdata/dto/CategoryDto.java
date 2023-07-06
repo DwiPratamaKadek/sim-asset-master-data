@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.quarkus.hibernate.orm.panache.common.ProjectedFieldName;
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 @RegisterForReflection
@@ -20,7 +21,9 @@ public record CategoryDto(
     @ProjectedFieldName("c.categoryType") String categoryType,
     @ProjectedFieldName("c.status") CommonStatus status,
     @ProjectedFieldName("c.coaId") Long coaId,
-    @ProjectedFieldName("c.coaName") String coaName
+    @ProjectedFieldName("c.coaName") String coaName,
+    @ProjectedFieldName("c.coaCode") String code,
+    @ProjectedFieldName("c.coaBudget") BigDecimal budget
 ) {
 
     public static final String SQL_AND_JOIN = "FROM Category c LEFT JOIN c.categoryParent cc ";
