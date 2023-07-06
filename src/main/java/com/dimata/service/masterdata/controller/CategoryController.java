@@ -4,6 +4,7 @@ import com.dimata.service.masterdata.core.security.mechanism.DimataUserPrincipal
 import com.dimata.service.masterdata.core.util.CommonStatic;
 import com.dimata.service.masterdata.dto.CategoryDto;
 import com.dimata.service.masterdata.dto.request.CategoryParam;
+import com.dimata.service.masterdata.dto.request.CategorySimpleDto;
 import com.dimata.service.masterdata.exception.DataNotFoundException;
 import com.dimata.service.masterdata.exception.ExceptionCode;
 import com.dimata.service.masterdata.model.body.CategoryCreateBody;
@@ -79,5 +80,12 @@ public class CategoryController {
     public List<CategoryDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam CategoryParam param) {
         var principal = (DimataUserPrincipal) sc.getUserPrincipal();
         return categoryCrud.findAllUsingParameter(param, true, principal.getTenantId());
+    }
+
+    @GET
+    @Path(PROTECTED + "/drop-down")
+    public List<CategorySimpleDto> protectGetDropdown(@Context SecurityContext sc) {
+        var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+        return categoryCrud.findAllByTenantIdAsDto(CategorySimpleDto.class, "", principal.getTenantId());
     }
 }

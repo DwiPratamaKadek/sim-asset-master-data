@@ -73,12 +73,33 @@ public class CategoryRepository implements PanacheRepository<Category>{
      */
     public <T> Optional<T> findByIdAndTenantIdAsDto(Class<T> dtoClazz, String selectQuery, long id, long tenantId) {
         var tempQuery = selectQuery;
-        if(selectQuery == null) {
+        if(StringUtils.isBlank(selectQuery)) {
             tempQuery = "FROM Category c";
         }
         return find(tempQuery + " WHERE c.id = ?1 AND c.tenantId = ?2", id, tenantId)
                 .project(dtoClazz)
                 .firstResultOptional();
+    }
+
+    /**
+     * Mengambil semua category sesuai tenantId. Hasil akan diprojected ke dtoClazz.
+     * Jika selectQuery == null || selectQuery.isBlank() maka query default akan digunakan yaitu
+     * <b>FROM Category c</b>.
+     *
+     * @param dtoClazz class projection
+     * @param selectQuery select query. NOTE : Ini sampai join aja tidak boleh ada WHERE
+     * @param tenantId id tenant
+     * @return List category yang sudah diprojection.
+     * @param <T> class projection
+     */
+    public <T> List<T> findAllByTenantIdAsDto(Class<T> dtoClazz, String selectQuery, long tenantId) {
+        var tempQuery = selectQuery;
+        if(StringUtils.isBlank(selectQuery)) {
+            tempQuery = "FROM Category c";
+        }
+        return find(tempQuery + " WHERE c.tenantId = ?1", tenantId)
+                .project(dtoClazz)
+                .list();
     }
 
     public Category updateInput(Category category, CategoryUpdateBody body){
