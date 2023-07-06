@@ -1,8 +1,12 @@
 package com.dimata.service.masterdata.dto;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.entity.Category;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.quarkus.hibernate.orm.panache.common.ProjectedFieldName;
 import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import java.util.Optional;
 
 @RegisterForReflection
 public record CategoryDto(
@@ -11,8 +15,8 @@ public record CategoryDto(
     @ProjectedFieldName("c.categoryName") String categoryName,
     @ProjectedFieldName("c.categoryPoint") Integer categoryPoint,
     @ProjectedFieldName("c.categoryDesc") String categoryDesc,
-    @ProjectedFieldName("cc.id") Long parentId,
-    @ProjectedFieldName("cc.categoryName") String parentName,
+    @ProjectedFieldName("c.categoryParent.id") Long parentId,
+    @JsonIgnore @ProjectedFieldName("cc") Category parent,
     @ProjectedFieldName("c.categoryType") String categoryType,
     @ProjectedFieldName("c.status") CommonStatus status,
     @ProjectedFieldName("c.coaId") Long coaId,
@@ -20,4 +24,12 @@ public record CategoryDto(
 ) {
 
     public static final String SQL_AND_JOIN = "FROM Category c LEFT JOIN c.categoryParent cc ";
+
+    public String getParentName() {
+        return Optional.ofNullable(parent).map(Category::getCategoryName).orElse(null);
+    }
+
+    public Long getParentId() {
+        return Optional.ofNullable(parent).map(Category::getId).orElse(null);
+    }
 }
