@@ -15,7 +15,8 @@ public enum ExceptionCode {
 	ID_ALREADY_EXIST("Id already exist"),
 	//---------- HANYA MODIF DIBAGIAN BAWAH INI
 	ACTIVITY_NOT_FOUND("Activity not found"),
-	CATEGORY_NOT_FOUND("Category not found")
+	CATEGORY_NOT_FOUND("Category not found"),
+	EXPENSE_TYPE_NOT_FOUND("Expense type not found"),
 	;
 
 	@Getter
