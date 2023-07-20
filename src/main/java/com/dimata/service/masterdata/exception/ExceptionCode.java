@@ -13,10 +13,13 @@ public enum ExceptionCode {
 	JWT_IS_EXPIRED("Jwt is expired"),
 	JWT_SIG_NOT_VALID("Jwt signature not valid"),
 	ID_ALREADY_EXIST("Id already exist"),
+	SERVICE_COMM_PROBLEM("Service communication problem"),
 	//---------- HANYA MODIF DIBAGIAN BAWAH INI
 	ACTIVITY_NOT_FOUND("Activity not found"),
 	CATEGORY_NOT_FOUND("Category not found"),
 	EXPENSE_TYPE_NOT_FOUND("Expense type not found"),
+	//---------- PRODUCT CLIENT
+	PRODUCT_NOT_FOUND("Product not found")
 	;
 
 	@Getter
