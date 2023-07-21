@@ -18,6 +18,7 @@ public enum ExceptionCode {
 	ACTIVITY_NOT_FOUND("Activity not found"),
 	CATEGORY_NOT_FOUND("Category not found"),
 	EXPENSE_TYPE_NOT_FOUND("Expense type not found"),
+	PRODUCT_EXPENSE_TYPE_NOT_FOUND("Product expense type not found"),
 	//---------- PRODUCT CLIENT
 	PRODUCT_NOT_FOUND("Product not found")
 	;

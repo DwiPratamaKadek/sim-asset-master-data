@@ -16,4 +16,12 @@ public class ProductExpenseType {
     @NotBlank
     @Column(name = "XK_PRODUCT_NAME")
     private String productName;
+
+    public ExpenseType getExpenseType() {
+        return id != null ? id.getExpenseType() : null;
+    }
+
+    public Long getProductId() {
+        return id != null ? id.getProductId() : null;
+    }
 }
