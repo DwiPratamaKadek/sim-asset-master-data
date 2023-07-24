@@ -88,4 +88,15 @@ public class ExpenseTypeController {
                 .orElseThrow(() -> new DataNotFoundException(ExceptionCode.EXPENSE_TYPE_NOT_FOUND));
     }
 
+    @GET
+    @Path("/maintainer/expense-type/product/{productId}")
+    public ProductExpenseTypeDto maintainerGetProductExpenseType(@RestPath long productId) {
+        return productExpenseTypeRepository.findByProductIdAsDto(
+                        ProductExpenseTypeDto.class,
+                        ProductExpenseTypeDto.SQL_AND_JOIN,
+                        productId
+                )
+                .orElseThrow(() -> new DataNotFoundException(ExceptionCode.PRODUCT_EXPENSE_TYPE_NOT_FOUND));
+    }
+
 }
