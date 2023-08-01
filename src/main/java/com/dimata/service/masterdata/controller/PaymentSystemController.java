@@ -78,13 +78,13 @@ public class PaymentSystemController {
     // Maintainer Section
     
     @GET
-    @Path(PROTECTED + "/ids")
+    @Path(MAINTAINER + "/ids")
     public List<PaymentSystemDto> maintainerFindByIds(@RestQuery List<Long> ids) {
         return paymentSystemRepository.findInByIdAsDto(ids);
     }
 
     @GET
-    @Path(PROTECTED + "/id")
+    @Path(MAINTAINER + "/id")
     public PaymentSystemDto maintainerFindById(@RestQuery Long id) {
         return paymentSystemRepository.findByIdAsDto(id)
             .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
