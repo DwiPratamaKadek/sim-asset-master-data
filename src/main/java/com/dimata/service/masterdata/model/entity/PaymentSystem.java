@@ -53,6 +53,9 @@ public class PaymentSystem {
     @NotNull
     private String swiftCode;
 
+    @Column(name = "IS_DOWN_PAYMENT")
+    private Boolean isDownPayment;
+
     @CreationTimestamp
     @Column(name = "CREATED_AT")
     private Date createdAt;

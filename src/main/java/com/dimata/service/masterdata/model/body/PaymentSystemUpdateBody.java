@@ -12,6 +12,7 @@ public record PaymentSystemUpdateBody(
     String bankName,
     String bankLocation,
     String swiftCode,
+    Boolean isDownPayment,
     Long applicationId,
     CommonStatus status
 ) {
@@ -23,6 +24,7 @@ public record PaymentSystemUpdateBody(
             bankName,
             bankLocation,
             swiftCode,
+            isDownPayment,
             applicationId,
             status
         );
@@ -34,6 +36,7 @@ public record PaymentSystemUpdateBody(
         paymentSystem.setBankName(Optional.ofNullable(bankName).orElse(paymentSystem.getBankName()));
         paymentSystem.setBankLocation(Optional.ofNullable(bankLocation).orElse(paymentSystem.getBankLocation()));
         paymentSystem.setSwiftCode(Optional.ofNullable(swiftCode).orElse(paymentSystem.getSwiftCode()));
+        paymentSystem.setIsDownPayment(Optional.ofNullable(isDownPayment).orElse(paymentSystem.getIsDownPayment()));
         paymentSystem.setApplicationId(Optional.ofNullable(applicationId).orElse(paymentSystem.getApplicationId()));
         paymentSystem.setStatus(Optional.ofNullable(status).orElse(paymentSystem.getStatus()));
         return paymentSystem;

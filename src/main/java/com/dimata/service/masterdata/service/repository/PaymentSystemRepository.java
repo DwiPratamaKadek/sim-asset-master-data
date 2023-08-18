@@ -77,6 +77,11 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
 				sqlArgs.put("name", "%" + parameter.getName() + "%");
 			}
 
+            if (parameter.getIsDownPayment() != null) {
+                whereList.add("isDownPayment= :isDownPayment");
+                sqlArgs.put("isDownPayment", parameter.getIsDownPayment());
+            }
+
 			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
 			queryBuilder.append(" where ").append(whereQuery);
 		}
