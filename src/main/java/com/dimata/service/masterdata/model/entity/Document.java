@@ -50,7 +50,7 @@ public class Document {
     @Column(name = "UPDATED_AT")
     private Date updatedAt;
 
-    @Column(name = "XK_APPLICATION_ID")
+    @Column(name = "XK_TENANT_ID")
     private Long tenantId;
 
     @Column(name = "UPLOADED_DATE")
