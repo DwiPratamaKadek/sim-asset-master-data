@@ -8,6 +8,7 @@ import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.Objects;
 
@@ -52,9 +53,8 @@ public class Document {
     @Column(name = "XK_APPLICATION_ID")
     private Long tenantId;
 
-    @CreationTimestamp
     @Column(name = "UPLOADED_DATE")
-    private Date uploadDate;
+    private LocalDate uploadDate;
 
     @Column(name = "UPLOADED_BY")
     @NotNull

@@ -1,6 +1,7 @@
 package com.dimata.service.masterdata.model.message;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.entity.Document;
 
 import java.time.LocalDate;
 
@@ -20,5 +21,22 @@ public record DocumentSnapMessage(
         String storageRefId,
         Long tenantId
 ) {
+
+    public Document mapToDocument() {
+        var doc = new Document();
+        doc.setTenantId(tenantId);
+        doc.setStatus(status);
+        doc.setUploadDate(uploadedDate);
+        doc.setSize(1); // TODO untuk sekarang ini.
+        doc.setDesc(description);
+        doc.setTitle(title);
+        doc.setType(type);
+        doc.setServiceDocumentId(serviceDocumentId);
+        doc.setUploadBy(""); // TODO Inget di ganti
+        doc.setServiceName(serviceName);
+        doc.setStorageId(storageId);
+        doc.setStorageRefId(storageRefId);
+        return doc;
+    }
 
 }
