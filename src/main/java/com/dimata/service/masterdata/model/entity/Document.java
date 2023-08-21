@@ -49,7 +49,7 @@ public class Document {
     @Column(name = "UPDATED_AT")
     private Date updatedAt;
 
-    @Column(name = "XK_TENANT_ID")
+    @Column(name = "XK_APPLICATION_ID")
     private Long tenantId;
 
     @CreationTimestamp
