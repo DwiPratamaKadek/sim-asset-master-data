@@ -13,6 +13,7 @@ public record PaymentSystemCreateBody(
     String bankName,
     String bankLocation,
     String swiftCode,
+    Boolean isDownPayment,
     Long applicationId,
     CommonStatus status
 ) {
@@ -24,6 +25,7 @@ public record PaymentSystemCreateBody(
             bankName,
             bankLocation,
             swiftCode,
+            isDownPayment,
             applicationId,
             status
         );
@@ -36,6 +38,7 @@ public record PaymentSystemCreateBody(
         paymentSystem.setBankName(bankName);
         paymentSystem.setBankLocation(bankLocation);
         paymentSystem.setSwiftCode(swiftCode);
+        paymentSystem.setIsDownPayment(isDownPayment);
         paymentSystem.setApplicationId(applicationId);
         paymentSystem.setStatus(status);
         return paymentSystem;

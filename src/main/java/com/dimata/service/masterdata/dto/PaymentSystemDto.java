@@ -9,6 +9,6 @@ public record PaymentSystemDto(
     String name,
     String bankName,
     String bankLocation,
-    String swiftCode
-) {
-}
+    String swiftCode,
+    Boolean isDownPayment
+) {}
