@@ -36,7 +36,7 @@ public record DocumentCreateBody(
         document.setSize(size);
         document.setType(type);
         document.setUploadBy(uploadBy);
-        document.setApplicationId(applicationId);
+        document.setTenantId(applicationId);
         document.setStatus(status);
         return document;
     }

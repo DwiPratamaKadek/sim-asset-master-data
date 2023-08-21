@@ -37,7 +37,7 @@ public record DocumentUpdateBody(
         document.setSize(Optional.ofNullable(size).orElse(document.getSize()));
         document.setType(Optional.ofNullable(type).orElse(document.getType()));
         document.setUploadBy(Optional.ofNullable(uploadBy).orElse(document.getUploadBy()));
-        document.setApplicationId(Optional.ofNullable(applicationId).orElse(document.getApplicationId()));
+        document.setTenantId(Optional.ofNullable(applicationId).orElse(document.getTenantId()));
         document.setStatus(Optional.ofNullable(status).orElse(document.getStatus()));
         return document;
     }

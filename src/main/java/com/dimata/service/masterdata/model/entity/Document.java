@@ -1,23 +1,15 @@
 package com.dimata.service.masterdata.model.entity;
 
-import java.util.Date;
-import java.util.Objects;
-
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.util.Date;
+import java.util.Objects;
 
 @Entity
 @Table(name = "master_document")
@@ -57,8 +49,8 @@ public class Document {
     @Column(name = "UPDATED_AT")
     private Date updatedAt;
 
-    @Column(name = "XK_APPLICATION_ID")
-    private Long applicationId;
+    @Column(name = "XK_TENANT_ID")
+    private Long tenantId;
 
     @CreationTimestamp
     @Column(name = "UPLOADED_DATE")
@@ -70,10 +62,19 @@ public class Document {
 
     @Enumerated(EnumType.STRING)
     @NotNull
-    private CommonStatus status;
+    private CommonStatus status = CommonStatus.ACTIVE;
 
     public void setStatus(CommonStatus status) {
         this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);
     }
+
+    @Column(name = "XK_STORAGE_REF_ID")
+    private String storageRefId;
+
+    @Column(name = "SERVICE_NAME")
+    private String serviceName;
+
+    @Column(name = "XK_SERVICE_DOCUMENT_ID")
+    private Long serviceDocumentId;
     
 }
