@@ -2,6 +2,7 @@ package com.dimata.service.masterdata.controller;
 
 import java.util.List;
 
+import com.dimata.service.masterdata.dto.PaymentSystemVendorDto;
 import org.jboss.resteasy.reactive.RestPath;
 import org.jboss.resteasy.reactive.RestQuery;
 
@@ -73,7 +74,7 @@ public class PaymentSystemVendorController {
     //GET BY PARAM
     @GET
     @Path(PROTECTED + "/list")
-    public List<PaymentSystemDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
+    public List<PaymentSystemVendorDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
     	return paymentSystemVendorRepository.findAllUsingParameter(param, true);
@@ -83,13 +84,13 @@ public class PaymentSystemVendorController {
     
     @GET
     @Path(MAINTAINER + "/ids")
-    public List<PaymentSystemDto> maintainerFindByIds(@RestQuery List<Long> ids) {
+    public List<PaymentSystemVendorDto> maintainerFindByIds(@RestQuery List<Long> ids) {
         return paymentSystemVendorRepository.findInByIdAsDto(ids);
     }
 
     @GET
     @Path(MAINTAINER + "/id")
-    public PaymentSystemDto maintainerFindById(@RestQuery Long id) {
+    public PaymentSystemVendorDto maintainerFindById(@RestQuery Long id) {
         return paymentSystemVendorRepository.findByIdAsDto(id)
             .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
     }

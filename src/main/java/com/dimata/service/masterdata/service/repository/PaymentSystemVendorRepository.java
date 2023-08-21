@@ -1,28 +1,20 @@
 package com.dimata.service.masterdata.service.repository;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
-import org.apache.commons.lang3.StringUtils;
-
 import com.dimata.service.masterdata.dto.PaymentSystemDto;
+import com.dimata.service.masterdata.dto.PaymentSystemVendorDto;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.PaymentSystemParam;
-import com.dimata.service.masterdata.model.body.PaymentSystemCreateBody;
-import com.dimata.service.masterdata.model.body.PaymentSystemUpdateBody;
 import com.dimata.service.masterdata.model.body.PaymentSystemVendorCreateBody;
 import com.dimata.service.masterdata.model.body.PaymentSystemVendorUpdateBody;
-import com.dimata.service.masterdata.model.entity.PaymentSystem;
 import com.dimata.service.masterdata.model.entity.PaymentSystemVendor;
-
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 @ApplicationScoped
 public class PaymentSystemVendorRepository implements PanacheRepository<PaymentSystemVendor>{
@@ -55,17 +47,17 @@ public class PaymentSystemVendorRepository implements PanacheRepository<PaymentS
         return body.mapToUpdate(paymentSystemVendor);
     }
 
-    public List<PaymentSystemDto> findInByIdAsDto(List<Long> ids) {
-        return find("id in (?1)", ids).project(PaymentSystemDto.class).list();
+    public List<PaymentSystemVendorDto> findInByIdAsDto(List<Long> ids) {
+        return find("id in (?1)", ids).project(PaymentSystemVendorDto.class).list();
     }
 
-    public Optional<PaymentSystemDto> findByIdAsDto(Long id) {
+    public Optional<PaymentSystemVendorDto> findByIdAsDto(Long id) {
         return find("id = ?1", id)
-            .project(PaymentSystemDto.class)
+            .project(PaymentSystemVendorDto.class)
             .firstResultOptional();
     }
 
-    public List<PaymentSystemDto> findAllUsingParameter(PaymentSystemParam parameter, boolean activeOnly) {
+    public List<PaymentSystemVendorDto> findAllUsingParameter(PaymentSystemParam parameter, boolean activeOnly) {
 		Objects.requireNonNull(parameter);
 
 		var queryBuilder = new StringBuilder();
@@ -99,7 +91,7 @@ public class PaymentSystemVendorRepository implements PanacheRepository<PaymentS
 			find.page(parameter.getPage());
 		}
 
-		return find.project(PaymentSystemDto.class).list();
+		return find.project(PaymentSystemVendorDto.class).list();
 	}
     
 }
