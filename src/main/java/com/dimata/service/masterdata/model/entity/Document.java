@@ -1,10 +1,13 @@
 package com.dimata.service.masterdata.model.entity;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -12,9 +15,12 @@ import java.time.LocalDate;
 import java.util.Date;
 import java.util.Objects;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@RegisterForReflection
 @Entity
 @Table(name = "master_document")
-@Data
 @EqualsAndHashCode(callSuper=false)
 public class Document {
     

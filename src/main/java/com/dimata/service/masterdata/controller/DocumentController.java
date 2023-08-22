@@ -2,6 +2,7 @@ package com.dimata.service.masterdata.controller;
 
 import java.util.List;
 
+import com.dimata.service.masterdata.core.security.mechanism.DimataUserPrincipal;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
@@ -74,8 +75,9 @@ public class DocumentController {
     @GET
     @Path(PROTECTED + "/list")
     public List<DocumentDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam DocumentParam param) {
-    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
-    	//param.setApplicationId(principal.getAppId());
-    	return documentRepository.findAllUsingParameter(param, true);
+    	var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+        param.setTenantId(principal.getTenantId());
+        return documentRepository.findByQueryWrapper(DocumentDto.class, param.getWrapper());
     }
+
 }

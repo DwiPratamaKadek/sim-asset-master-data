@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import com.dimata.service.masterdata.core.db.QueryWrapper;
+import io.quarkus.hibernate.orm.panache.PanacheQuery;
 import org.apache.commons.lang3.StringUtils;
 
 import com.dimata.service.masterdata.dto.DocumentDto;
@@ -54,6 +56,25 @@ public class DocumentRepository implements PanacheRepository<Document>{
     public List<Document> getAll(){
         var panacheQuery = documentRepository.findAll();
         return panacheQuery.list();
+    }
+
+    public <T> List<T> findByQueryWrapper(Class<T> dtoClazz, QueryWrapper wrapper) {
+        Objects.requireNonNull(dtoClazz);
+        Objects.requireNonNull(wrapper);
+
+        PanacheQuery<Document> find;
+
+        if(wrapper.getSort() != null) {
+            find = find(wrapper.generateQuery(), wrapper.getSort(), wrapper.getArgs());
+        }else {
+            find = find(wrapper.generateQuery(), wrapper.getArgs());
+        }
+
+        if(wrapper.getPage() != null) {
+            find.page(wrapper.getPage());
+        }
+
+        return find.project(dtoClazz).list();
     }
 
     public List<DocumentDto> findAllUsingParameter(DocumentParam parameter, boolean activeOnly) {
