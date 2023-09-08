@@ -2,6 +2,8 @@ package com.dimata.service.masterdata.controller;
 
 import java.util.List;
 
+import com.dimata.service.masterdata.exception.DataNotFoundException;
+import com.dimata.service.masterdata.exception.ExceptionCode;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
@@ -85,7 +87,8 @@ public class CurrencyController {
     @GET
     @Path(MAINTAINER + "/{id}")
     public Currency maintainerGetById(@RestPath long id) {
-        return currencyRepository.getById(id);
+        return currencyRepository.findByIdOptional(id)
+                .orElseThrow(() -> new DataNotFoundException(ExceptionCode.CURRENCY_NOT_FOUND));
     }
     
 }
