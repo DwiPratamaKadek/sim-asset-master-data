@@ -27,6 +27,7 @@ public class CurrencyController {
     
     public static final String BASE_URL = "/currency";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    public static final String MAINTAINER = CommonStatic.MAINTAINER + BASE_URL;
     private record CurrencyCont(long id){}
     
     @Inject
@@ -78,6 +79,13 @@ public class CurrencyController {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
     	return currencyRepository.findAllUsingParameter(param, true);
+    }
+
+    // MAINTAINER SEC
+    @GET
+    @Path(MAINTAINER + "/{id}")
+    public Currency maintainerGetById(@RestPath long id) {
+        return currencyRepository.getById(id);
     }
     
 }
