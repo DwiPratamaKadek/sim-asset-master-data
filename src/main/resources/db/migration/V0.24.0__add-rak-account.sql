@@ -1,0 +1,1 @@
+ALTER TABLE master_payment_system ADD IS_RAK_ACCOUNT BOOL DEFAULT 0 NULL;
