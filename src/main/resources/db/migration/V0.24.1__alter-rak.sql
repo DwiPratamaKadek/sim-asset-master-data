@@ -1,0 +1,2 @@
+ALTER TABLE master_payment_system CHANGE IS_RAK_ACCOUNT RAK_ACCOUNT_NUMBER varchar(56) NULL;
+ALTER TABLE master_payment_system MODIFY COLUMN RAK_ACCOUNT_NUMBER varchar(56) NULL;

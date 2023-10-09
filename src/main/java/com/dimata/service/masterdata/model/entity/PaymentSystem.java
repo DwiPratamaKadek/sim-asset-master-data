@@ -56,6 +56,9 @@ public class PaymentSystem {
     @Column(name = "IS_DOWN_PAYMENT")
     private Boolean isDownPayment;
 
+    @Column(name = "RAK_ACCOUNT_NUMBER")
+    private String rakAccountNumber;
+
     @CreationTimestamp
     @Column(name = "CREATED_AT")
     private Date createdAt;
