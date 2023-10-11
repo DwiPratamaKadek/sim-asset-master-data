@@ -26,6 +26,7 @@ import jakarta.ws.rs.core.SecurityContext;
 public class TaxPeriodController {
     public static final String BASE_URL = "/taxPeriod";
     public static final String PROTECTED = CommonStatic.PROTEC + BASE_URL;
+    public static final String MAINTAINER = CommonStatic.MAINTAINER + BASE_URL;
     private record TaxPeriodCont(long taxPeriodId){}
 
     @Inject
@@ -48,6 +49,12 @@ public class TaxPeriodController {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
         var taxPeriod = taxPeriodCrud.getById(id);
         return taxPeriod;
+    }
+
+    @GET
+    @Path(MAINTAINER + "/{id}")
+    public TaxPeriodDto maintainerGetById(@RestPath long id) {
+        return taxPeriodCrud.getByIdAsDto(id);
     }
 
     //UPDATE

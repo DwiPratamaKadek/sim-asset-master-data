@@ -21,7 +21,8 @@ public enum ExceptionCode {
 	PRODUCT_EXPENSE_TYPE_NOT_FOUND("Product expense type not found"),
 	CURRENCY_NOT_FOUND("Currency not found"),
 	//---------- PRODUCT CLIENT
-	PRODUCT_NOT_FOUND("Product not found")
+	PRODUCT_NOT_FOUND("Product not found"),
+	TAX_PERIOD_NOT_FOUND("Tax period not found")
 	;
 
 	@Getter

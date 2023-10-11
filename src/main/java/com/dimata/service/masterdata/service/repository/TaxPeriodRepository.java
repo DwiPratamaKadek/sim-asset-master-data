@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import com.dimata.service.masterdata.exception.DataNotFoundException;
+import com.dimata.service.masterdata.exception.ExceptionCode;
 import org.apache.commons.lang3.StringUtils;
 
 import com.dimata.service.masterdata.dto.TaxPeriodDto;
@@ -45,6 +47,13 @@ public class TaxPeriodRepository implements PanacheRepository<TaxPeriod>{
 
     public TaxPeriod getById(long id){
         return taxPeriodCrud.findById(id);
+    }
+
+    public TaxPeriodDto getByIdAsDto(long id){
+        return taxPeriodCrud.find("id = ?1", id)
+                .project(TaxPeriodDto.class)
+                .firstResultOptional()
+                .orElseThrow(() -> new DataNotFoundException(ExceptionCode.TAX_PERIOD_NOT_FOUND));
     }
 
     public TaxPeriod updateInput(TaxPeriod taxPeriod, TaxPeriodUpdateBody body){
