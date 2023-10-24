@@ -3,6 +3,7 @@ package com.dimata.service.masterdata.model.entity;
 import java.util.Date;
 import java.util.Objects;
 
+import com.dimata.service.masterdata.model.enums.ExpType;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -48,6 +49,11 @@ public class Realization {
     @Enumerated(EnumType.STRING)
     @NotNull
     private CommonStatus status;
+
+    @Column(name = "EXPENSE_TYPE")
+    @Enumerated(EnumType.STRING)
+    @NotNull
+    private ExpType type;
 
     public void setStatus(CommonStatus status) {
         this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);

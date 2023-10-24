@@ -77,6 +77,11 @@ public class RealizationRepository implements PanacheRepository<Realization> {
 				sqlArgs.put("name", "%" + parameter.getName() + "%");
 			}
 
+            if (parameter.getType() != null) {
+                whereList.add("type = :type");
+                sqlArgs.put("type", parameter.getType());
+            }
+
 			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
 			queryBuilder.append(" where ").append(whereQuery);
 		}

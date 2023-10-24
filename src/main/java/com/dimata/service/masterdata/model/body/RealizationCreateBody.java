@@ -3,6 +3,7 @@ package com.dimata.service.masterdata.model.body;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.entity.Realization;
 
+import com.dimata.service.masterdata.model.enums.ExpType;
 import jakarta.validation.constraints.NotNull;
 
 public record RealizationCreateBody(
@@ -10,14 +11,16 @@ public record RealizationCreateBody(
     @NotNull(message = "Name is Required")
     String name,
     Long applicationId,
-    CommonStatus status
+    CommonStatus status,
+    ExpType type
 ) {
     public RealizationCreateBody withId(long id){
         return new RealizationCreateBody(
             id,
             name,
             applicationId,
-            status
+            status,
+            type
         );
     }
 
@@ -26,6 +29,7 @@ public record RealizationCreateBody(
         realization.setName(name);
         realization.setApplicationId(applicationId);
         realization.setStatus(status);
+        realization.setType(type);
         return realization;
     }
     

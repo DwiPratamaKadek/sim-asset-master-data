@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.dto.request;
 
+import com.dimata.service.masterdata.model.enums.ExpType;
 import org.apache.commons.lang3.StringUtils;
 import org.jboss.resteasy.reactive.RestQuery;
 
@@ -13,8 +14,11 @@ import lombok.EqualsAndHashCode;
 public class RealizationParam extends CommonParam {
     @RestQuery
     private String name;
+
+	@RestQuery
+	private ExpType type;
 	
 	public boolean isOneFilled() {
-		return StringUtils.isNotBlank(name);
+		return StringUtils.isNotBlank(name) || type != null;
  	}
 }
