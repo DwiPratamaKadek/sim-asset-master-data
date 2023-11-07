@@ -103,5 +103,47 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
 
 		return find.project(PaymentSystemDto.class).list();
 	}
+
+     public List<PaymentSystemDto> findAllWithoutParameter(PaymentSystemParam parameter, boolean activeOnly) {
+		Objects.requireNonNull(parameter);
+
+		var queryBuilder = new StringBuilder();
+		var sqlArgs = new HashMap<String, Object>();
+
+		if (parameter.isOneFilled()) {
+
+			var whereList = new ArrayList<String>();
+
+			if (StringUtils.isNotBlank(parameter.getName())) {
+				whereList.add("name like :name");
+				sqlArgs.put("name", "%" + parameter.getName() + "%");
+			}
+
+            if (parameter.getIsDownPayment() != null) {
+                whereList.add("isDownPayment= :isDownPayment");
+                sqlArgs.put("isDownPayment", parameter.getIsDownPayment());
+            }
+
+			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
+			queryBuilder.append(" where ").append(whereQuery);
+		}
+        
+        if(activeOnly) {
+			queryBuilder.append(" and status = :status");
+			sqlArgs.put("status", CommonStatus.ACTIVE);
+		}
+
+        String query = sqlArgs.entrySet().stream()
+            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
+            .collect( Collectors.joining(" and ") );
+
+		var find = find(query, sqlArgs);
+
+		// if(parameter.getPage() != null) {
+		// 	find.page(parameter.getPage());
+		// }
+
+		return find.project(PaymentSystemDto.class).list();
+	}
     
 }

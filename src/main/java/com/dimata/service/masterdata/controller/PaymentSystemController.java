@@ -74,6 +74,14 @@ public class PaymentSystemController {
     	//param.setApplicationId(principal.getAppId());
     	return paymentSystemRepository.findAllUsingParameter(param, true);
     }
+
+       @GET
+    @Path(PROTECTED + "/list-all")
+    public List<PaymentSystemDto> protectGetLocationListAll(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return paymentSystemRepository.findAllWithoutParameter(param, true);
+    }
     
     // Maintainer Section
     
