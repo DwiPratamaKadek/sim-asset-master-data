@@ -2,22 +2,17 @@ package com.dimata.service.masterdata.controller;
 
 import java.util.List;
 
-import com.dimata.service.masterdata.dto.PaymentSystemVendorDto;
 import org.jboss.resteasy.reactive.RestPath;
 import org.jboss.resteasy.reactive.RestQuery;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
-import com.dimata.service.masterdata.dto.PaymentSystemDto;
+import com.dimata.service.masterdata.dto.PaymentSystemVendorDto;
 import com.dimata.service.masterdata.dto.request.PaymentSystemParam;
 import com.dimata.service.masterdata.exception.DataNotFoundException;
 import com.dimata.service.masterdata.exception.ExceptionCode;
-import com.dimata.service.masterdata.model.body.PaymentSystemCreateBody;
-import com.dimata.service.masterdata.model.body.PaymentSystemUpdateBody;
 import com.dimata.service.masterdata.model.body.PaymentSystemVendorCreateBody;
 import com.dimata.service.masterdata.model.body.PaymentSystemVendorUpdateBody;
-import com.dimata.service.masterdata.model.entity.PaymentSystem;
 import com.dimata.service.masterdata.model.entity.PaymentSystemVendor;
-import com.dimata.service.masterdata.service.repository.PaymentSystemRepository;
 import com.dimata.service.masterdata.service.repository.PaymentSystemVendorRepository;
 
 import jakarta.inject.Inject;
@@ -78,6 +73,14 @@ public class PaymentSystemVendorController {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
     	return paymentSystemVendorRepository.findAllUsingParameter(param, true);
+    }
+
+       @GET
+    @Path(PROTECTED + "/list-all")
+    public List<PaymentSystemVendorDto> protectGetLocationListAll(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
+    	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+    	//param.setApplicationId(principal.getAppId());
+    	return paymentSystemVendorRepository.findAllWithoutParameter(param, true);
     }
     
     // Maintainer Section
