@@ -85,8 +85,15 @@ public class PaymentTypeController {
 
     @GET
     @Path(PROTECTED + "/id")
-    public PaymentTypeDto maintainerFindById(@RestQuery Long id) {
+    public PaymentTypeDto protectedFindById(@RestQuery Long id) {
         return paymentTypeRepository.findByIdAsDto(id)
             .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
+    }
+
+    @GET
+    @Path(MAINTAINER + "/id")
+    public PaymentTypeDto maintainerFindById(@RestQuery Long id) {
+        return paymentTypeRepository.findByIdAsDto(id)
+                .orElseThrow(() -> new DataNotFoundException(ExceptionCode.ACTIVITY_NOT_FOUND));
     }
 }
