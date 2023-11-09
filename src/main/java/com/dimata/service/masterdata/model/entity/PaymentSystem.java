@@ -3,6 +3,7 @@ package com.dimata.service.masterdata.model.entity;
 import java.util.Date;
 import java.util.Objects;
 
+import jakarta.validation.constraints.NotBlank;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -58,6 +59,34 @@ public class PaymentSystem {
 
     @Column(name = "RAK_ACCOUNT_NUMBER")
     private String rakAccountNumber;
+
+    @Column(name = "XK_COMPANY_ID")
+    @NotNull
+    public Long companyId;
+
+    @Column(name = "COMPANY_NAME", length = 128)
+    @NotBlank
+    public String companyName;
+
+    @Column(name = "XK_DIVISION_ID")
+    @NotNull
+    public Long divisionId;
+
+    @Column(name = "DIVISION_NAME", length = 128)
+    @NotBlank
+    public String divisionName;
+
+    @Column(name = "XK_DEPARTMENT_ID")
+    public Long departmentId;
+
+    @Column(name = "DEPARTMENT_NAME", length = 128)
+    public String departmentName;
+
+    @Column(name = "XK_LOCATION_ID")
+    public Long locationId;
+
+    @Column(name = "LOCATION_NAME", length = 128)
+    public String locationName;
 
     @CreationTimestamp
     @Column(name = "CREATED_AT")

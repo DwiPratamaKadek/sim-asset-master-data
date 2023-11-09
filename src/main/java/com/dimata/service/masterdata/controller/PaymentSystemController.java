@@ -2,6 +2,9 @@ package com.dimata.service.masterdata.controller;
 
 import java.util.List;
 
+import com.dimata.service.masterdata.client.OrganizationClient;
+import com.dimata.service.masterdata.core.security.mechanism.DimataUserPrincipal;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.resteasy.reactive.RestPath;
 import org.jboss.resteasy.reactive.RestQuery;
 
@@ -40,9 +43,10 @@ public class PaymentSystemController {
     @POST
     @Path(PROTECTED + "/create")
     @Transactional
-    public PaymentSystemCont protectCreate(@Context SecurityContext identity, PaymentSystemCreateBody body){
-        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var paymentSystem = paymentSystemRepository.create(body);
+    public PaymentSystemCont protectCreate(@Context SecurityContext sc, PaymentSystemCreateBody body){
+        var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+        PaymentSystemCreateBody bodyWithAppId = body.withApplicationId(principal.getTenantId());
+        var paymentSystem = paymentSystemRepository.create(bodyWithAppId);
         return new PaymentSystemCont(paymentSystem.getId());
     }
 
@@ -59,9 +63,9 @@ public class PaymentSystemController {
     @PUT
     @Path(PROTECTED + "/{id}/update")
     @Transactional
-    public PaymentSystemCont protectUpdate(@Context SecurityContext identity, PaymentSystemUpdateBody body, @RestPath long id){
-        //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var updateBody = body.withId(id);
+    public PaymentSystemCont protectUpdate(@Context SecurityContext sc, PaymentSystemUpdateBody body, @RestPath long id){
+        var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+        var updateBody = body.withId(id, principal.getTenantId());
         var paymentSystem = paymentSystemRepository.update(updateBody);
         return new PaymentSystemCont(paymentSystem.getId());
     }

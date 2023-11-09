@@ -3,7 +3,9 @@ package com.dimata.service.masterdata.model.body;
 import java.util.Optional;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.PaymentSystem;
+import jakarta.validation.constraints.NotNull;
 
 public record PaymentSystemUpdateBody(
     Long id,
@@ -15,9 +17,13 @@ public record PaymentSystemUpdateBody(
     Boolean isDownPayment,
     String rakAccountNumber,
     Long applicationId,
-    CommonStatus status
+    CommonStatus status,
+    @NotNull Long companyId,
+    @NotNull Long divisionId,
+    Long departmentId,
+    Long locationId
 ) {
-    public PaymentSystemUpdateBody withId(long id){
+    public PaymentSystemUpdateBody withId(long id, Long appId){
         return new PaymentSystemUpdateBody(
             id,
             accountNumber,
@@ -27,12 +33,16 @@ public record PaymentSystemUpdateBody(
             swiftCode,
             isDownPayment,
             rakAccountNumber,
-            applicationId,
-            status
+            appId,
+            status,
+            companyId,
+            divisionId,
+            departmentId,
+            locationId
         );
     }
 
-    public PaymentSystem mapToUpdate(PaymentSystem paymentSystem){
+    public PaymentSystem mapToUpdate(PaymentSystem paymentSystem, OrganizationClientRes org){
         paymentSystem.setAccountNumber(Optional.ofNullable(accountNumber).orElse(paymentSystem.getAccountNumber()));
         paymentSystem.setName(Optional.ofNullable(name).orElse(paymentSystem.getName()));
         paymentSystem.setBankName(Optional.ofNullable(bankName).orElse(paymentSystem.getBankName()));
@@ -42,6 +52,23 @@ public record PaymentSystemUpdateBody(
         paymentSystem.setRakAccountNumber(Optional.ofNullable(rakAccountNumber).orElse(paymentSystem.getRakAccountNumber()));
         paymentSystem.setApplicationId(Optional.ofNullable(applicationId).orElse(paymentSystem.getApplicationId()));
         paymentSystem.setStatus(Optional.ofNullable(status).orElse(paymentSystem.getStatus()));
+
+        paymentSystem.setCompanyId(org.companyClientRes().id());
+        paymentSystem.setCompanyName(org.companyClientRes().name());
+
+        paymentSystem.setDivisionName(org.divisionClientRes().name());
+        paymentSystem.setDivisionId(org.divisionClientRes().id());
+
+        if (org.departmentClientRes() != null) {
+            paymentSystem.setDepartmentName(org.departmentClientRes().name());
+            paymentSystem.setDepartmentId(org.departmentClientRes().id());
+        }
+
+        if (org.locationClientRes() != null) {
+            paymentSystem.setLocationName(org.locationClientRes().locationName());
+            paymentSystem.setLocationId(org.locationClientRes().id());
+        }
+
         return paymentSystem;
     }
     

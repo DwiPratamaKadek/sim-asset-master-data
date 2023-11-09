@@ -7,6 +7,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.dimata.service.masterdata.client.OrganizationClient;
+import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import org.apache.commons.lang3.StringUtils;
 
 import com.dimata.service.masterdata.dto.PaymentSystemDto;
@@ -20,12 +22,17 @@ import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 @ApplicationScoped
 public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>{
     
     @Inject
 	PaymentSystemRepository paymentSystemRepository;
+
+    @Inject
+    @RestClient
+    OrganizationClient organizationClient;
     
     public PaymentSystem create(@Valid PaymentSystemCreateBody body){
         Objects.requireNonNull(body, "createInput");
@@ -33,23 +40,29 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
     }
 
     private PaymentSystem createInput(PaymentSystemCreateBody input){
-        var paymentSystem = input.mapToCreate();
+        OrganizationClientRes org = findOrg(
+                input.companyId(), input.divisionId(), input.departmentId(), input.locationId(), input.applicationId()
+        );
+        var paymentSystem = input.mapToCreate(org);
         paymentSystemRepository.persist(paymentSystem);
         return paymentSystem;
     }
 
     public PaymentSystem update(@Valid PaymentSystemUpdateBody body){
         Objects.requireNonNull(body, "updateInput");
+        OrganizationClientRes org = findOrg(
+                body.companyId(), body.divisionId(), body.departmentId(), body.locationId(), body.applicationId()
+        );
         var paymentSystem = getById(body.id());
-        return updateInput(paymentSystem, body);
+        return updateInput(paymentSystem, body, org);
     }
 
     public PaymentSystem getById(long id){
         return paymentSystemRepository.findById(id);
     }
 
-    private PaymentSystem updateInput(PaymentSystem paymentSystem, PaymentSystemUpdateBody body){
-        return body.mapToUpdate(paymentSystem);
+    private PaymentSystem updateInput(PaymentSystem paymentSystem, PaymentSystemUpdateBody body, OrganizationClientRes org){
+        return body.mapToUpdate(paymentSystem, org);
     }
 
     public List<PaymentSystemDto> findInByIdAsDto(List<Long> ids) {
@@ -145,5 +158,10 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
 
 		return find.project(PaymentSystemDto.class).list();
 	}
-    
+
+    private OrganizationClientRes findOrg(Long comId, Long divId, Long depId, Long locId, Long appId) {
+        return organizationClient.getOrganization(
+                comId, divId, depId, locId, appId
+        );
+    }
 }

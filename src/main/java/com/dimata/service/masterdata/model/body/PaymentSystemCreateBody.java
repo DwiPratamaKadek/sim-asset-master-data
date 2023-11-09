@@ -1,9 +1,11 @@
 package com.dimata.service.masterdata.model.body;
 
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
+import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.PaymentSystem;
 
 import jakarta.validation.constraints.NotNull;
+import lombok.With;
 
 public record PaymentSystemCreateBody(
     Long id,
@@ -15,8 +17,12 @@ public record PaymentSystemCreateBody(
     String swiftCode,
     Boolean isDownPayment,
     String rakAccountNumber,
-    Long applicationId,
-    CommonStatus status
+    @With Long applicationId,
+    CommonStatus status,
+    @NotNull Long companyId,
+    @NotNull Long divisionId,
+    Long departmentId,
+    Long locationId
 ) {
     public PaymentSystemCreateBody withId(long id){
         return new PaymentSystemCreateBody(
@@ -29,11 +35,15 @@ public record PaymentSystemCreateBody(
             isDownPayment,
             rakAccountNumber,
             applicationId,
-            status
+            status,
+            companyId,
+            divisionId,
+            departmentId,
+            locationId
         );
     }
 
-    public PaymentSystem mapToCreate(){
+    public PaymentSystem mapToCreate(OrganizationClientRes org){
         var paymentSystem = new PaymentSystem();
         paymentSystem.setAccountNumber(accountNumber);
         paymentSystem.setName(name);
@@ -44,6 +54,23 @@ public record PaymentSystemCreateBody(
         paymentSystem.setRakAccountNumber(rakAccountNumber);
         paymentSystem.setApplicationId(applicationId);
         paymentSystem.setStatus(status);
+
+        paymentSystem.setCompanyId(org.companyClientRes().id());
+        paymentSystem.setCompanyName(org.companyClientRes().name());
+
+        paymentSystem.setDivisionName(org.divisionClientRes().name());
+        paymentSystem.setDivisionId(org.divisionClientRes().id());
+
+        if (org.departmentClientRes() != null) {
+            paymentSystem.setDepartmentName(org.departmentClientRes().name());
+            paymentSystem.setDepartmentId(org.departmentClientRes().id());
+        }
+
+        if (org.locationClientRes() != null) {
+            paymentSystem.setLocationName(org.locationClientRes().locationName());
+            paymentSystem.setLocationId(org.locationClientRes().id());
+        }
+
         return paymentSystem;
     }
 }

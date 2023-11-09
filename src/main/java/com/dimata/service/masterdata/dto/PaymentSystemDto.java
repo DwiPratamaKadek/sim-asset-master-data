@@ -11,5 +11,9 @@ public record PaymentSystemDto(
     String bankLocation,
     String swiftCode,
     Boolean isDownPayment,
-    String rakAccountNumber
+    String rakAccountNumber,
+    String companyName,
+    String divisionName,
+    String departmentName,
+    String locationName
 ) {}
