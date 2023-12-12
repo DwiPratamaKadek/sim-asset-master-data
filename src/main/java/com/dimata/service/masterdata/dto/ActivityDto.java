@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.dto;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
 @RegisterForReflection
@@ -8,7 +9,8 @@ public record ActivityDto(
     String activityName,
     String activityDesc,
     String activityCategoryName,
-    Long activityCategoryId
+    Long activityCategoryId,
+    CommonStatus status
 ) {
     
 }

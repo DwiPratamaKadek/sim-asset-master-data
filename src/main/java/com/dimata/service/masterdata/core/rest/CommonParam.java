@@ -22,7 +22,9 @@ public class CommonParam {
     @RestQuery("asc")
     @DefaultValue("true")
     private boolean asc = true;
-
+    @RestQuery("active")
+    @DefaultValue("false")
+    private Boolean isActive = true;
     /**
      * ambil page untuk query panache.
      * @return kalo nolmt = true return null;

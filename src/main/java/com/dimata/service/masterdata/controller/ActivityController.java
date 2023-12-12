@@ -80,10 +80,11 @@ public class ActivityController {
     //GET ALL
     @GET
     @Path(PROTECTED + "/listAll")
-    public List<Activity> protectGetAll(@Context SecurityContext identity) {
+    public List<ActivityDto> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var activity = activityRepository.getAll();
-        return activity;
+        ActivityParam param = new ActivityParam();
+        param.setIsActive(true);
+        return activityRepository.findAllUsingParameter(param);
     }
 
     //GET BY PARAM
@@ -92,7 +93,7 @@ public class ActivityController {
     public List<ActivityDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam ActivityParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return activityRepository.findAllUsingParameter(param, true);
+    	return activityRepository.findAllUsingParameter(param);
     	//return activityCrud.getActivity(param);
     }
     

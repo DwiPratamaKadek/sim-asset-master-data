@@ -71,7 +71,7 @@ public class ActivityRepository implements PanacheRepository<Activity>{
             .firstResultOptional();
     }
 
-    public List<ActivityDto> findAllUsingParameter(ActivityParam parameter, boolean activeOnly) {
+    public List<ActivityDto> findAllUsingParameter(ActivityParam parameter) {
 		Objects.requireNonNull(parameter);
 
 		var queryBuilder = new StringBuilder();
@@ -97,7 +97,7 @@ public class ActivityRepository implements PanacheRepository<Activity>{
 			queryBuilder.append(" where ").append(whereQuery);
 		}
         
-        if(activeOnly) {
+        if(parameter.getIsActive()) {
 			queryBuilder.append(" and status = :status");
 			sqlArgs.put("status", CommonStatus.ACTIVE);
 		}
