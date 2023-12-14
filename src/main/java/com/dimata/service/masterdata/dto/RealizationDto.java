@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.dto;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.enums.ExpType;
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
@@ -7,7 +8,8 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
 public record RealizationDto(
     Long id,
     String name,
-    ExpType type
+    ExpType type,
+    CommonStatus status
 ) {
     
 }

@@ -17,6 +17,9 @@ public class RealizationParam extends CommonParam {
 
 	@RestQuery
 	private ExpType type;
+
+	@RestQuery
+	private Boolean isActive;
 	
 	public boolean isOneFilled() {
 		return StringUtils.isNotBlank(name) || type != null;

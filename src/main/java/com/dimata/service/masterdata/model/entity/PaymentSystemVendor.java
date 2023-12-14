@@ -50,7 +50,6 @@ public class PaymentSystemVendor {
     private String bankLocation;
 
     @Column(name = "SWIFT_CODE")
-    @NotNull
     private String swiftCode;
 
     @CreationTimestamp

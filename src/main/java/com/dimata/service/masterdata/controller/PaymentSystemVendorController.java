@@ -72,7 +72,7 @@ public class PaymentSystemVendorController {
     public List<PaymentSystemVendorDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam PaymentSystemParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return paymentSystemVendorRepository.findAllUsingParameter(param, true);
+    	return paymentSystemVendorRepository.findAllUsingParameter(param, param.getIsActive());
     }
 
        @GET

@@ -17,6 +17,9 @@ public class PaymentSystemParam extends CommonParam {
 
 	@RestQuery
 	private Boolean isDownPayment;
+
+	@RestQuery
+	private Boolean isActive;
 	
 	public boolean isOneFilled() {
 		return StringUtils.isNotBlank(name) || isDownPayment != null;

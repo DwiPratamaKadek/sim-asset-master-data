@@ -97,9 +97,11 @@ public class RealizationRepository implements PanacheRepository<Realization> {
 
 		var find = find(query, sqlArgs);
 
-		if(parameter.getPage() != null) {
-			find.page(parameter.getPage());
-		}
+        if (!parameter.isNoLmt()) {
+            if(parameter.getPage() != null) {
+                find.page(parameter.getPage());
+            }
+        }
 
 		return find.project(RealizationDto.class).list();
 	}

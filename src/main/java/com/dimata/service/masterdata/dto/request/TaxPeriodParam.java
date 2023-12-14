@@ -22,6 +22,9 @@ public class TaxPeriodParam extends CommonParam {
     private LocalDate endDate;
     @RestQuery
     private String categoryCode;
+
+    @RestQuery
+    private Boolean isActive;
 	
 	public boolean isOneFilled() {
 		return StringUtils.isNotBlank(taxPeriodTitle)

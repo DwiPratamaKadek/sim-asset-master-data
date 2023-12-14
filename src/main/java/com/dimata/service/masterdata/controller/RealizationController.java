@@ -72,7 +72,7 @@ public class RealizationController {
     public List<RealizationDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam RealizationParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return realizationRepository.findAllUsingParameter(param, true);
+    	return realizationRepository.findAllUsingParameter(param, param.getIsActive());
     }
     
     // Maintainer Section

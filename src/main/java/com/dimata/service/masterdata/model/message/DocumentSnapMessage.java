@@ -19,7 +19,8 @@ public record DocumentSnapMessage(
         LocalDate uploadedDate,
         Long storageId,
         String storageRefId,
-        Long tenantId
+        Long tenantId,
+        Integer size
 ) {
 
     public Document mapToDocument() {
@@ -27,7 +28,7 @@ public record DocumentSnapMessage(
         doc.setTenantId(tenantId);
         doc.setStatus(status);
         doc.setUploadDate(uploadedDate);
-        doc.setSize(1); // TODO untuk sekarang ini.
+        doc.setSize(size == null ? 1 : size); // TODO untuk sekarang ini.
         doc.setDesc(description);
         doc.setTitle(title);
         doc.setType(type);

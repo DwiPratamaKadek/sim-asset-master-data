@@ -86,9 +86,11 @@ public class ActivityCategoryRepository implements PanacheRepository<ActivityCat
 
 		var find = find(query, sqlArgs);
 
-		if(parameter.getPage() != null) {
-			find.page(parameter.getPage());
-		}
+        if (!parameter.isNoLmt()) {
+            if(parameter.getPage() != null) {
+                find.page(parameter.getPage());
+            }
+        }
 
 		return find.project(ActivityCategoryDto.class).list();
 	}

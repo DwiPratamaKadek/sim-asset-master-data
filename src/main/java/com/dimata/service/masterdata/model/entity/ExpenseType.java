@@ -1,7 +1,9 @@
 package com.dimata.service.masterdata.model.entity;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
@@ -32,4 +34,8 @@ public class ExpenseType {
     @Setter(AccessLevel.NONE)
     @Column(name = "UPDATED_AT")
     private LocalDateTime updatedAt;
+
+    @Enumerated(EnumType.STRING)
+    @NotNull
+    private CommonStatus status;
 }

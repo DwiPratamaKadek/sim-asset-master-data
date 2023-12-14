@@ -71,10 +71,12 @@ public class TaxPeriodController {
     //GET ALL
     @GET
     @Path(PROTECTED + "/listAll")
-    public List<TaxPeriod> protectGetAll(@Context SecurityContext identity) {
+    public List<TaxPeriodDto> protectGetAll(@Context SecurityContext identity) {
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var taxPeriod = taxPeriodCrud.getAll();
-        return taxPeriod;
+        TaxPeriodParam param = new TaxPeriodParam();
+        param.setNoLmt(true);
+        param.setIsActive(true); // harusnya pass dari FE, tapi bodo lah //
+        return taxPeriodCrud.findAllUsingParameter(param, param.getIsActive());
     }
 
     //GET BY PARAM
@@ -83,7 +85,8 @@ public class TaxPeriodController {
     public List<TaxPeriodDto> protectGetLocationList(@Context SecurityContext sc, @BeanParam TaxPeriodParam param) {
     	//var principal = (DimataUserPrincipal) sc.getUserPrincipal();
     	//param.setApplicationId(principal.getAppId());
-    	return taxPeriodCrud.findAllUsingParameter(param, true);
+        param.setIsActive(false);
+    	return taxPeriodCrud.findAllUsingParameter(param, param.getIsActive());
     	//return activityCrud.getActivity(param);
     }
     

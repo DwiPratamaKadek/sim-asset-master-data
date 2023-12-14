@@ -2,6 +2,7 @@ package com.dimata.service.masterdata.dto;
 
 import java.time.LocalDate;
 
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import io.quarkus.runtime.annotations.RegisterForReflection;
 
 @RegisterForReflection
@@ -10,7 +11,8 @@ public record TaxPeriodDto(
     String taxPeriodTitle,
     LocalDate startDate,
     LocalDate endDate,
-    String categoryCode
+    String categoryCode,
+    CommonStatus status
 ) {
     
 }
