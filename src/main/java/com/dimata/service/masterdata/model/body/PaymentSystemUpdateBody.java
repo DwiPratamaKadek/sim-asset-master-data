@@ -2,6 +2,7 @@ package com.dimata.service.masterdata.model.body;
 
 import java.util.Optional;
 
+import com.dimata.service.masterdata.dto.enums.CoaType;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.PaymentSystem;
@@ -11,9 +12,9 @@ public record PaymentSystemUpdateBody(
     Long id,
     String accountNumber,
     String name,
-    String bankName,
+    String bankName, // UNUSED //
     String bankLocation,
-    String swiftCode,
+    String swiftCode, // UNUSED //
     Boolean isDownPayment,
     String rakAccountNumber,
     Long applicationId,
@@ -21,7 +22,10 @@ public record PaymentSystemUpdateBody(
     @NotNull Long companyId,
     @NotNull Long divisionId,
     Long departmentId,
-    Long locationId
+    Long locationId,
+    CoaType coaType,
+    Boolean isCoa,
+    String branchCode
 ) {
     public PaymentSystemUpdateBody withId(long id, Long appId){
         return new PaymentSystemUpdateBody(
@@ -38,7 +42,7 @@ public record PaymentSystemUpdateBody(
             companyId,
             divisionId,
             departmentId,
-            locationId
+            locationId, coaType, isCoa, branchCode
         );
     }
 
@@ -52,6 +56,10 @@ public record PaymentSystemUpdateBody(
         paymentSystem.setRakAccountNumber(Optional.ofNullable(rakAccountNumber).orElse(paymentSystem.getRakAccountNumber()));
         paymentSystem.setApplicationId(Optional.ofNullable(applicationId).orElse(paymentSystem.getApplicationId()));
         paymentSystem.setStatus(Optional.ofNullable(status).orElse(paymentSystem.getStatus()));
+
+        paymentSystem.setCoaType(Optional.ofNullable(coaType).orElse(paymentSystem.getCoaType()));
+        paymentSystem.setBranchCode(Optional.ofNullable(branchCode).orElse(paymentSystem.getBranchCode()));
+        paymentSystem.setIsCoa(Optional.ofNullable(isCoa).orElse(paymentSystem.getIsCoa()));
 
         paymentSystem.setCompanyId(org.companyClientRes().id());
         paymentSystem.setCompanyName(org.companyClientRes().name());

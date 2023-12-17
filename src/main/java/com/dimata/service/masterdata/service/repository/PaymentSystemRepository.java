@@ -1,10 +1,6 @@
 package com.dimata.service.masterdata.service.repository;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import com.dimata.service.masterdata.client.OrganizationClient;
@@ -77,44 +73,13 @@ public class PaymentSystemRepository implements PanacheRepository<PaymentSystem>
 
     public List<PaymentSystemDto> findAllUsingParameter(PaymentSystemParam parameter, boolean activeOnly) {
 		Objects.requireNonNull(parameter);
-
-		var queryBuilder = new StringBuilder();
-		var sqlArgs = new HashMap<String, Object>();
-
-		if (parameter.isOneFilled()) {
-
-			var whereList = new ArrayList<String>();
-
-			if (StringUtils.isNotBlank(parameter.getName())) {
-				whereList.add("name like :name");
-				sqlArgs.put("name", "%" + parameter.getName() + "%");
-			}
-
-            if (parameter.getIsDownPayment() != null) {
-                whereList.add("isDownPayment= :isDownPayment");
-                sqlArgs.put("isDownPayment", parameter.getIsDownPayment());
+        var panache = find(parameter.buildQuery());
+        if (!parameter.isNoLmt()) { //technically g perlu, but whatever//
+            if(parameter.getPage() != null) {
+                panache.page(parameter.getPage());
             }
-
-			var whereQuery = whereList.stream().collect(Collectors.joining(" and "));
-			queryBuilder.append(" where ").append(whereQuery);
-		}
-        
-        if(activeOnly) {
-			queryBuilder.append(" and status = :status");
-			sqlArgs.put("status", CommonStatus.ACTIVE);
-		}
-
-        String query = sqlArgs.entrySet().stream()
-            .map(entry -> entry.getKey() + "=:" + entry.getKey() )
-            .collect( Collectors.joining(" and ") );
-
-		var find = find(query, sqlArgs);
-
-		if(parameter.getPage() != null) {
-			find.page(parameter.getPage());
-		}
-
-		return find.project(PaymentSystemDto.class).list();
+        }
+		return panache.project(PaymentSystemDto.class).list();
 	}
 
      public List<PaymentSystemDto> findAllWithoutParameter(PaymentSystemParam parameter, boolean activeOnly) {

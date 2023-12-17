@@ -3,6 +3,7 @@ package com.dimata.service.masterdata.model.entity;
 import java.util.Date;
 import java.util.Objects;
 
+import com.dimata.service.masterdata.dto.enums.CoaType;
 import jakarta.validation.constraints.NotBlank;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -25,40 +26,48 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper=false)
 public class PaymentSystem {
-    
+    //TODO READ ME TOLONG YANG MAKE PAYMENT SYSTEM//
+    /**
+     * TOLONG DI PERHATIIN KOMENNYA YA, KARENA GA ADA WAKTU UNTUK REFRACTOR, JADI NAMANYA DI BIARIN AJA
+     *
+     * PAYMENT SYSTEM INI SEKARANG JADI COA, DIMANA COA INI NANTI MEWAKILI 3 MASTER
+     * 1. PAJAK (TIPE PAJAK)
+     * 2. SISTEM PEMBAYARAN / SUMBER PEMBAYARAN
+     * 3. KATEGORI
+     * JADI, KLO ADA FORM YANG MAKE SALAH DARI DARI KETIGA DATA ITU, SILAHKAN DI FILTER AJA SESUAI KEBUTUHAN
+     * MISAL KLO DIA PERLU SISTEM PEMBAYARAN, FILTER JADI SISTEM PEMBAYARAN AJA, PERLU PAJAK FILTER JADI PAJAK AJA, SO ON SO FORTH
+     */
+
     @Id
     @GeneratedValue(generator = "dimata_id_gen")
     @Column(name = "PAYMENT_SYSTEM_ID")
-    public Long id;
+    public Long id; // ID COA //
 
     @Column(name = "XK_APPLICATION_ID")
     public Long applicationId;
 
     @Column(name = "ACCOUNT_NUMBER")
     @NotNull
-    private String accountNumber;
+    private String accountNumber; // NO AKUN COA //
 
     @Column(name = "NAME")
     @NotNull
-    private String name;
+    private String name; // NAMA COA //
 
     @Column(name = "BANK_NAME")
-    @NotNull
-    private String bankName;
+    private String bankName; // UNUSED, GA DI PAKE //
 
     @Column(name = "BANK_LOCATION")
-    @NotNull
-    private String bankLocation;
+    private String bankLocation; // COA LOCATION //
 
     @Column(name = "SWIFT_CODE")
-    @NotNull
-    private String swiftCode;
+    private String swiftCode; // UNUSED, GA DI PAKE //
 
     @Column(name = "IS_DOWN_PAYMENT")
-    private Boolean isDownPayment;
+    private Boolean isDownPayment; // FLAG UNTUK SUMBER PEMBAYARAN / PAYMENT PANJAR //
 
     @Column(name = "RAK_ACCOUNT_NUMBER")
-    private String rakAccountNumber;
+    private String rakAccountNumber; // RAK NUMBER UNTUK PAYMENT PANJAR //
 
     @Column(name = "XK_COMPANY_ID")
     @NotNull
@@ -87,6 +96,17 @@ public class PaymentSystem {
 
     @Column(name = "LOCATION_NAME", length = 128)
     public String locationName;
+
+    @Enumerated(EnumType.STRING)
+    @NotNull
+    @Column(name = "TYPE")
+    private CoaType coaType;
+
+    @Column(name = "BRANCH_CODE")
+    public String branchCode;
+
+    @Column(name = "IS_COA")
+    public Boolean isCoa;
 
     @CreationTimestamp
     @Column(name = "CREATED_AT")

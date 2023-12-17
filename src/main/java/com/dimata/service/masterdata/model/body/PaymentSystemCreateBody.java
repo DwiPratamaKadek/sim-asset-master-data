@@ -1,5 +1,6 @@
 package com.dimata.service.masterdata.model.body;
 
+import com.dimata.service.masterdata.dto.enums.CoaType;
 import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.model.client.response.OrganizationClientRes;
 import com.dimata.service.masterdata.model.entity.PaymentSystem;
@@ -12,9 +13,9 @@ public record PaymentSystemCreateBody(
     @NotNull(message = "Account Number is Required")
     String accountNumber,
     String name,
-    String bankName,
+    String bankName, // UNUSED //
     String bankLocation,
-    String swiftCode,
+    String swiftCode,  // UNUSED //
     Boolean isDownPayment,
     String rakAccountNumber,
     @With Long applicationId,
@@ -22,16 +23,19 @@ public record PaymentSystemCreateBody(
     @NotNull Long companyId,
     @NotNull Long divisionId,
     Long departmentId,
-    Long locationId
+    Long locationId,
+    CoaType coaType,
+    Boolean isCoa,
+    String branchCode
 ) {
     public PaymentSystemCreateBody withId(long id){
         return new PaymentSystemCreateBody(
             id,
             accountNumber,
             name,
-            bankName,
+            bankName,  // UNUSED //
             bankLocation,
-            swiftCode,
+            swiftCode,  // UNUSED //
             isDownPayment,
             rakAccountNumber,
             applicationId,
@@ -39,7 +43,7 @@ public record PaymentSystemCreateBody(
             companyId,
             divisionId,
             departmentId,
-            locationId
+            locationId, coaType, isCoa, branchCode
         );
     }
 
@@ -47,13 +51,17 @@ public record PaymentSystemCreateBody(
         var paymentSystem = new PaymentSystem();
         paymentSystem.setAccountNumber(accountNumber);
         paymentSystem.setName(name);
-        paymentSystem.setBankName(bankName);
+        paymentSystem.setBankName("-");
         paymentSystem.setBankLocation(bankLocation);
-        paymentSystem.setSwiftCode(swiftCode);
+        paymentSystem.setSwiftCode("-");
         paymentSystem.setIsDownPayment(isDownPayment);
         paymentSystem.setRakAccountNumber(rakAccountNumber);
         paymentSystem.setApplicationId(applicationId);
         paymentSystem.setStatus(status);
+
+        paymentSystem.setCoaType(coaType);
+        paymentSystem.setBranchCode(branchCode);
+        paymentSystem.setIsCoa(isCoa);
 
         paymentSystem.setCompanyId(org.companyClientRes().id());
         paymentSystem.setCompanyName(org.companyClientRes().name());
