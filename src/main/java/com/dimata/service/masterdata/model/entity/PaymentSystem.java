@@ -78,11 +78,9 @@ public class PaymentSystem {
     public String companyName;
 
     @Column(name = "XK_DIVISION_ID")
-    @NotNull
     public Long divisionId;
 
     @Column(name = "DIVISION_NAME", length = 128)
-    @NotBlank
     public String divisionName;
 
     @Column(name = "XK_DEPARTMENT_ID")
