@@ -66,8 +66,10 @@ public record PaymentSystemCreateBody(
         paymentSystem.setCompanyId(org.companyClientRes().id());
         paymentSystem.setCompanyName(org.companyClientRes().name());
 
-        paymentSystem.setDivisionName(org.divisionClientRes().name());
-        paymentSystem.setDivisionId(org.divisionClientRes().id());
+        if (org.divisionClientRes() != null) {
+            paymentSystem.setDivisionName(org.divisionClientRes().name());
+            paymentSystem.setDivisionId(org.divisionClientRes().id());
+        }
 
         if (org.departmentClientRes() != null) {
             paymentSystem.setDepartmentName(org.departmentClientRes().name());
