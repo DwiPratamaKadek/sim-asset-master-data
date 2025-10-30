@@ -13,8 +13,14 @@ public record BudgetUpdateBody(
         Long divisionId,
         String divisionName,
         Long itemId,
-        String itemName
-
+        String itemName,
+        Long periodId,
+        String periodName,
+        Long accountNumberId,
+        String accountNumberName,
+        String unit,
+        Double unitPrice,
+        Long countUnit
 ) {
     public BudgetUpdateBody withId(long id){
         return new BudgetUpdateBody(
@@ -25,7 +31,14 @@ public record BudgetUpdateBody(
                 divisionId,
                 divisionName,
                 itemId,
-                itemName
+                itemName,
+                periodId,
+                periodName,
+                accountNumberId,
+                accountNumberName,
+                unit,
+                unitPrice,
+                countUnit
         );
     }
 
@@ -37,6 +50,13 @@ public record BudgetUpdateBody(
        budget.setDivisionName(Optional.ofNullable(divisionName).orElse(budget.getDivisionName()));
        budget.setItemId(Optional.ofNullable(itemId).orElse(budget.getItemId()));
        budget.setItemName(Optional.ofNullable(itemName).orElse(budget.getItemName()));
+       budget.setPeriodId(Optional.ofNullable(periodId).orElse(budget.getPeriodId()));
+       budget.setPeriodName(Optional.ofNullable(periodName).orElse(budget.getPeriodName()));
+       budget.setAccountNumberName(Optional.ofNullable(accountNumberName).orElse(budget.getAccountNumberName()));
+       budget.setAccountNumberId(Optional.ofNullable(accountNumberId).orElse(budget.getAccountNumberId()));
+       budget.setUnit(Optional.ofNullable(unit).orElse(budget.getUnit()));
+       budget.setCountUnit(Optional.ofNullable(countUnit).orElse(budget.getCountUnit()));
+       budget.setUnitPrice(Optional.ofNullable(unitPrice).orElse(budget.getUnitPrice()));
         return budget;
     }
 

@@ -1,15 +1,21 @@
 package com.dimata.service.masterdata.controller;
 
 import java.util.List;
+import java.util.Map;
 
+import com.dimata.service.masterdata.core.security.mechanism.DimataUserPrincipal;
 import com.dimata.service.masterdata.dto.BudgetDTO;
+import com.dimata.service.masterdata.dto.enums.CommonStatus;
 import com.dimata.service.masterdata.dto.request.BudgetParam;
 import com.dimata.service.masterdata.exception.DataNotFoundException;
 import com.dimata.service.masterdata.exception.ExceptionCode;
+import com.dimata.service.masterdata.exception.FormatException;
 import com.dimata.service.masterdata.model.body.BudgetCreateBody;
 import com.dimata.service.masterdata.model.body.BudgetUpdateBody;
 import com.dimata.service.masterdata.model.entity.Budget;
 import com.dimata.service.masterdata.service.repository.BudgetRepository;
+import jakarta.ws.rs.core.Response;
+import org.eclipse.microprofile.reactive.streams.operators.spi.Stage;
 import org.jboss.resteasy.reactive.RestPath;
 
 import com.dimata.service.masterdata.core.util.CommonStatic;
@@ -36,12 +42,20 @@ public class BudgetController {
     BudgetRepository budgetRepository;
     //CREATE
     @POST
-    @Path(PROTECTED + "/create")
+    @Path(MAINTAINER + "/create")
     @Transactional
-    public BudgetCont protectCreate(@Context SecurityContext identity, BudgetCreateBody body){
+    public Response protectCreate(@Context SecurityContext identity, BudgetCreateBody body){
         //var principal = (DimataUserPrincipal) identity.getUserPrincipal();
-        var budget = budgetRepository.create(body);
-        return new BudgetCont(budget.getId());
+        try {
+            var budget = budgetRepository.create(body);
+            return Response.ok(new BudgetCont(budget.getId())).status(Response.Status.CREATED).entity(budget).build();
+        }catch (FormatException e){
+            return  Response.status(Response.Status.BAD_REQUEST)
+                    .entity(Map.of(
+                            "message", e.getMessage(),
+                            "Status", 400))
+                    .build();
+        }
     }
 
     //GET DATA BY ID
@@ -75,10 +89,10 @@ public class BudgetController {
 
     //GET BY PARAM
     @GET
-    @Path(PROTECTED + "/list")
+    @Path(MAINTAINER + "/list")
     public List<BudgetDTO> protectBudgetList(@Context SecurityContext sc, @BeanParam BudgetParam param) {
-        //var principal = (DimataUserPrincipal) sc.getUserPrincipal();
-        //param.setApplicationId(principal.getAppId());
+//        var principal = (DimataUserPrincipal) sc.getUserPrincipal();
+//        param.setApplicationId(principal.getAppId());
         return budgetRepository.findAllUsingParameter(param, true);
     }
 

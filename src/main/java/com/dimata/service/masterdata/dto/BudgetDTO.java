@@ -12,7 +12,9 @@ public record BudgetDTO(
         String divisionName,
         Long itemId,
         String itemName,
-        CommonStatus status
+        CommonStatus status,
+        String periodName,
+        Long accountNumberId
 ) {
 
 }

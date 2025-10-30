@@ -11,7 +11,14 @@ public record BudgetCreateBody(
         Long divisionId,
         String divisionName,
         Long itemId,
-        String itemName
+        String itemName,
+        Long periodId,
+        String periodName,
+        Long accountNumberId,
+        String accountNumberName,
+        String unit,
+        Double unitPrice,
+        Long countUnit
 ) {
     public BudgetCreateBody withId(long id){
         return new BudgetCreateBody(
@@ -22,7 +29,14 @@ public record BudgetCreateBody(
                 divisionId,
                 divisionName,
                 itemId,
-                itemName
+                itemName,
+                periodId,
+                periodName,
+                accountNumberId,
+                accountNumberName,
+                unit,
+                unitPrice,
+                countUnit
         );
     }
 
@@ -35,7 +49,13 @@ public record BudgetCreateBody(
         budget.setDivisionName(divisionName);
         budget.setItemId(itemId);
         budget.setItemName(itemName);
-
+        budget.setPeriodId(periodId);
+        budget.setPeriodName(periodName);
+        budget.setAccountNumberId(accountNumberId);
+        budget.setAccountNumberName(accountNumberName);
+        budget.setUnit(unit);
+        budget.setUnitPrice(unitPrice);
+        budget.setCountUnit(countUnit);
         return budget;
     }
 

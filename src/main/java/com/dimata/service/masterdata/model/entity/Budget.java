@@ -58,6 +58,37 @@ public class Budget {
     @NotNull
     private CommonStatus status;
 
+    @Column(name="PERIOD_ID")
+    @NotNull
+    private Long periodId;
+
+    @Column(name="PERIOD_NAME")
+    @NotNull
+    private String periodName;
+
+    @Column(name="ACCOUNT_NUMBER_ID")
+    @NotNull
+    private Long accountNumberId;
+
+    @Column(name="ACCOUNT_NUMBER_NAME")
+    @NotNull
+    private String accountNumberName;
+
+
+    @Column(name="UNIT")
+    @NotNull
+    private String unit;
+
+    @Column(name="UNIT_PRICE")
+    @NotNull
+    private Double unitPrice;
+
+    @Column(name="COUNT_UNIT")
+    @NotNull
+    private Long countUnit;
+
+
+
     public void setStatus(CommonStatus status) {
         this.status = Objects.requireNonNullElse(status, CommonStatus.ACTIVE);
     }
